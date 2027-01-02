@@ -655,7 +655,7 @@
       "os": ["ios16"],
       "state": "works",
       "phone": "Samsung SM-A146B",
-      "note": "one report: iOS 16 ran 55 min on Android 15 at 2 GB, up to 46 fps; the phone reached thermal status critical; free memory went down to 251 MB"
+      "note": "two reports: iOS 16 ran 55 min on Android 15 at 2 GB, up to 46 fps; the phone reached thermal status critical; free memory went down to 251 MB. A Galaxy A17 5G (SM-A176B): ran 10 min on Android 17 at 2 GB, up to 44 fps; free memory went down to 277 MB"
     },
     {
       "soc": "s5e8825",
