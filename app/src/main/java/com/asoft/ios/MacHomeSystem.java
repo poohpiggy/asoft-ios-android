@@ -496,7 +496,7 @@ final class MacHomeSystem implements HomeSystem {
             }
         }
         if (crash != null) {
-            rows.add(Row.of(HostedHomeState.REPORT_CRASH, "", () -> CrashReport.show(activity, crash)));
+            rows.add(Row.of(HostedHomeState.reportCrash(), "", () -> CrashReport.show(activity, crash)));
         }
         WorksReport.addRows(activity, rows, this::changed, TestedPhones.MACOS, TestedPhones.MACOS_ROOTED);
         if (st.action == HostedHomeState.Action.OPEN_SCREEN || logThere) {
@@ -510,7 +510,7 @@ final class MacHomeSystem implements HomeSystem {
             rows.add(Row.danger(activity.getString(R.string.mac_home_erase_row), this::askErase));
         }
         if (folderThere && !removingAll) {
-            rows.add(Row.danger(HostedMacRemove.MENU_ITEM, this::askRemoveAll));
+            rows.add(Row.danger(HostedMacRemove.menuItem(), this::askRemoveAll));
         }
         return rows;
     }
@@ -519,11 +519,11 @@ final class MacHomeSystem implements HomeSystem {
     private void chooseFrameRate() {
         boolean on = HostedPrefs.hz60(activity, SYS);
         new Ask(activity)
-                .setTitle(HostedPrefs.FRAME_RATE_TITLE + ": " + HostedPrefs.frameRateLabel(on))
+                .setTitle(activity.getString(R.string.hosted_setting_title_value, HostedPrefs.frameRateTitle(), HostedPrefs.frameRateLabel(on)))
                 .setMessage(HostedPrefs.frameRateExplain(SYS))
                 .setPositiveButton(activity.getString(on ? R.string.hosted_panel_use_panel_rate_button : R.string.duo_frame_rate_use_60_button), (d, w) -> {
                     HostedPrefs.setHz60(activity, SYS, !on);
-                    Toast.makeText(activity, HostedPacing.chosen(HostedPrefs.FRAME_RATE_TITLE, HostedPrefs.frameRateLabel(!on),
+                    Toast.makeText(activity, HostedPacing.chosen(HostedPrefs.frameRateTitle(), HostedPrefs.frameRateLabel(!on),
                             HostedService.running(SYS)), Toast.LENGTH_LONG).show();
                     changed();
                 })
@@ -635,10 +635,10 @@ final class MacHomeSystem implements HomeSystem {
                 if (activity.isFinishing() || activity.isDestroyed()) {
                     return;
                 }
-                new Ask(activity).setTitle(HostedMacRemove.TITLE)
+                new Ask(activity).setTitle(HostedMacRemove.title())
                         .setMessage(HostedMacRemove.text(bytes > 0 ? HostedData.size(bytes) : null, data, extra))
-                        .setPositiveButton(HostedMacRemove.YES, (d, w) -> removeAll())
-                        .setNegativeButton(HostedMacRemove.KEEP, null)
+                        .setPositiveButton(HostedMacRemove.yes(), (d, w) -> removeAll())
+                        .setNegativeButton(HostedMacRemove.keep(), null)
                         .show();
             });
         }, "mac-remove-ask").start();

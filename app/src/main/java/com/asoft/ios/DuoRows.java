@@ -53,9 +53,9 @@ final class DuoRows {
                         .setNegativeButton(R.string.common_cancel, null)
                         .show()));
         boolean hz60 = HostedPrefs.hz60(a, HostedSystem.DUO);
-        rows.add(HomeSystem.Row.of(HostedPrefs.FRAME_RATE_TITLE,
+        rows.add(HomeSystem.Row.of(HostedPrefs.frameRateTitle(),
                 a.getString(hz60 ? R.string.duo_frame_rate_60_label : R.string.duo_frame_rate_panel_label), () -> new Ask(a)
-                        .setTitle(HostedPrefs.FRAME_RATE_TITLE)
+                        .setTitle(HostedPrefs.frameRateTitle())
                         .setMessage(HostedPrefs.frameRateExplain(HostedSystem.DUO))
                         .setPositiveButton(hz60 ? R.string.duo_frame_rate_use_panel_button : R.string.duo_frame_rate_use_60_button, (d, w) -> {
                             HostedPrefs.setHz60(a, HostedSystem.DUO, !hz60);

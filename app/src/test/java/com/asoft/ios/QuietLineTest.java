@@ -38,4 +38,13 @@ public class QuietLineTest {
         assertEquals(3, QuietLine.firstWordEnd("CPU"));
         assertEquals(0, QuietLine.firstWordEnd(""));
     }
+
+    @Test
+    public void anItemCarriesItsOwnMenuTextWithoutParsingEnglish() {
+        QuietLine.Item plain = new QuietLine.Item(QuietLine.RANK_RECORD, "record", "iOS 27 crashed", 0);
+        assertEquals("iOS 27 crashed", plain.menuText);
+        QuietLine.Item shorter = new QuietLine.Item(QuietLine.RANK_POWER, "power",
+                "速度较慢 · 已开启省电模式。点按前往设置。", "速度较慢 · 已开启省电模式", 0);
+        assertEquals("速度较慢 · 已开启省电模式", shorter.menuText);
+    }
 }

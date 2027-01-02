@@ -1,5 +1,6 @@
 package com.asoft.ios;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -82,6 +83,51 @@ public class TextsTest {
             s = HostedHomeState.decide(f);
             assertEquals(SystemLine.Kind.SETTING_UP, s.kind);
             assertEquals("查看", s.button);
+        } finally {
+            Texts.use(null);
+        }
+    }
+
+    @Test
+    public void translatedDetailsRowsSplitCleanlyWithFullWidthColon() {
+        Texts.Source fake = new Texts.Source() {
+            @Override
+            public String string(int id, Object... args) {
+                if (id == R.string.hosted_setting_menu_item) {
+                    return String.format(Locale.ROOT, "%1$s：%2$s…", args);
+                }
+                if (id == R.string.hosted_bar_slim_title) {
+                    return String.format(Locale.ROOT, "侧栏收起时的样式：%1$s", args);
+                }
+                if (id == R.string.hosted_bar_slim_thin_label) {
+                    return "细线";
+                }
+                if (id == R.string.rooted_frame_rate_row) {
+                    return "帧率";
+                }
+                if (id == R.string.hosted_pacing_title) {
+                    return "帧步调";
+                }
+                if (id == R.string.settings_toggle_off) {
+                    return "关";
+                }
+                return TestTexts.load().string(id, args);
+            }
+
+            @Override
+            public String plural(int id, int quantity, Object... args) {
+                if (id == R.plurals.hosted_mac_remove_leftover_toast) {
+                    return String.format(Locale.ROOT, "未能完全移除：macOS 文件夹中仍有 %1$d 个文件。", args);
+                }
+                return TestTexts.load().plural(id, quantity, args);
+            }
+        };
+        Texts.use(fake);
+        try {
+            assertArrayEquals(new String[] {"侧栏收起时的样式", "细线"}, DetailText.split(HostedBar.slimMenu(true)));
+            assertArrayEquals(new String[] {"帧率", "60 Hz"}, DetailText.split(HostedPrefs.frameRateMenu(true)));
+            assertArrayEquals(new String[] {"帧步调", "关"}, DetailText.split(HostedPacing.pacingMenu(0)));
+            assertEquals("未能完全移除：macOS 文件夹中仍有 2 个文件。", HostedMacRemove.done(0, 2));
         } finally {
             Texts.use(null);
         }

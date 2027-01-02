@@ -33,6 +33,6 @@ final class HostedRules {
         boolean other = started == HostedSystem.MACOS || running == HostedSystem.MACOS
                 || started == HostedSystem.WATCHOS || running == HostedSystem.WATCHOS
                 || started == HostedSystem.VISIONOS || running == HostedSystem.VISIONOS;
-        return other ? "Only one system at a time" : "Only one iOS at a time";
+        return Texts.get(other ? R.string.hosted_rules_only_one_system : R.string.hosted_rules_only_one_ios);
     }
 }

@@ -50,6 +50,7 @@ public class HostedCardTest {
         // a full stop inside a number or a file name ends nothing
         assertEquals("kernel.kc is 12 bytes, the manifest says 93683712", HostedCard.first("kernel.kc is 12 bytes, the manifest says 93683712"));
         assertEquals("Linux 5.4 is older than 5.10.", HostedCard.first("Linux 5.4 is older than 5.10. Not yet."));
+        assertEquals("版本 27.0.1 已就绪。", HostedCard.first("版本 27.0.1 已就绪。更多说明。"));
         assertEquals("", HostedCard.first(null));
         assertEquals("", HostedCard.first("  "));
     }
@@ -94,7 +95,7 @@ public class HostedCardTest {
         assertEquals("on this phone's Snapdragon 8 Elite", HostedCard.chipLine("SM8750"));
         assertEquals("on this phone's own chip", HostedCard.chipLine("s5e9945"));
         assertEquals("on this phone's own chip", HostedCard.chipLine(null));
-        assertEquals("from Apple \u00b7 about an hour", HostedCard.GET_HINT);
+        assertEquals("from Apple \u00b7 about an hour", HostedCard.getHint());
     }
 
     @Test

@@ -274,7 +274,20 @@ final class HostedPrefs {
     private static final String KEY_PHONE_FRAME = "phone_frame";
     /** The choices of "Phone around the screen", by their stored number: Phone5s's finishes, and off. */
     static final int PHONE_FRAME_OFF = 3;
-    static final String[] PHONE_FRAMES = {"Space grey", "Silver", "Gold", "Off"};
+
+    static String[] phoneFrames() {
+        return new String[] {
+                Texts.get(R.string.hosted_prefs_phone_frame_space_grey),
+                Texts.get(R.string.hosted_prefs_phone_frame_silver),
+                Texts.get(R.string.hosted_prefs_phone_frame_gold),
+                Texts.get(R.string.settings_toggle_off)
+        };
+    }
+
+    static String phoneFrameLabel(int frame) {
+        String[] frames = phoneFrames();
+        return frame >= 0 && frame < frames.length ? frames[frame] : frames[Phone5s.SPACE_GREY];
+    }
 
     /** What iOS 7's running screen has around it: a finish of Phone5s (space grey unless chosen), or PHONE_FRAME_OFF. */
     static int phoneFrame(Context c) {
@@ -318,31 +331,32 @@ final class HostedPrefs {
 
     /** iOS 27's quick link under its button: the rate it starts at, in the fewest words. */
     static String frameRateQuick(boolean hz60) {
-        return hz60 ? "60 Hz" : "Panel's rate";
+        return Texts.get(hz60 ? R.string.duo_frame_rate_60_label : R.string.hosted_prefs_frame_rate_quick_panel);
     }
 
     static void setHz60(Context c, HostedSystem s, boolean on) {
         p(c, s).edit().putBoolean(KEY_HZ60, on).apply();
     }
 
-    static final String FRAME_RATE_TITLE = "Frame rate";
+    static String frameRateTitle() {
+        return Texts.get(R.string.rooted_frame_rate_row);
+    }
 
     /** The frame rate's word: "60 Hz" or "the panel's". */
     static String frameRateLabel(boolean hz60) {
-        return hz60 ? "60 Hz" : "the panel's";
+        return Texts.get(hz60 ? R.string.duo_frame_rate_60_label : R.string.hosted_prefs_frame_rate_panel_label);
     }
 
     /** The menu item: the title, the word, and the dots of an item that asks. */
     static String frameRateMenu(boolean hz60) {
-        return FRAME_RATE_TITLE + ": " + frameRateLabel(hz60) + "\u2026";
+        return Texts.get(R.string.hosted_setting_menu_item, frameRateTitle(), frameRateLabel(hz60));
     }
 
     /** What the question says: the default and what the panel's rate costs (RootedPrefs.frameRateLine says the same in the rooted mode). */
     static String frameRateExplain(HostedSystem s) {
         // the heat was measured for macOS only (RootedPrefs.hz60Default); iOS 27's line claims no more than is known
-        return s.name + " draws at most 60 frames a second by default. " + (s == HostedSystem.MACOS
-                ? "The panel's rate can make the phone much hotter and use much more battery."
-                : "The panel's rate is smoother on a 120 Hz screen, and the phone runs warmer and uses more battery.");
+        return Texts.get(s == HostedSystem.MACOS ? R.string.hosted_prefs_frame_rate_explain_mac
+                : R.string.hosted_prefs_frame_rate_explain_other, s.name);
     }
 
     private static final String KEY_FAST_MEMORY = "fast_memory";
@@ -359,27 +373,28 @@ final class HostedPrefs {
         p(c, s).edit().putBoolean(KEY_FAST_MEMORY, on).apply();
     }
 
-    static final String FAST_MEMORY_TITLE = "Fast memory";
+    static String fastMemoryTitle() {
+        return Texts.get(R.string.hosted_prefs_fast_memory_title);
+    }
 
     /** What the question says under the title: what @s does with it, and when to turn it off. */
     static String fastMemoryExplain(HostedSystem s) {
-        return s.name + " uses larger memory pages" + (HostedCacheFile.of(s) == null && !s.duo() ? ""
-                : " and reads Apple's system files straight from their image") + ", so it starts sooner. Turn it off if " + s.name
-                + " does badly on this phone.";
+        return Texts.get(HostedCacheFile.of(s) == null && !s.duo() ? R.string.hosted_prefs_fast_memory_explain_pages
+                : R.string.hosted_prefs_fast_memory_explain_pages_and_image, s.name);
     }
 
     /** The rooted screen's line under the switch. */
     static String fastMemoryLine(HostedSystem s) {
-        return s.name + " starts sooner. Turn off if it does badly on this phone";
+        return Texts.get(R.string.hosted_prefs_fast_memory_line, s.name);
     }
 
     static String fastMemoryLabel(boolean on) {
-        return on ? "On" : "Off";
+        return Texts.get(on ? R.string.settings_toggle_on : R.string.settings_toggle_off);
     }
 
     /** The menu item: the title, the word, and the dots of an item that asks. */
     static String fastMemoryMenu(boolean on) {
-        return FAST_MEMORY_TITLE + ": " + fastMemoryLabel(on) + "\u2026";
+        return Texts.get(R.string.hosted_setting_menu_item, fastMemoryTitle(), fastMemoryLabel(on));
     }
 
     private static final String KEY_METAL = "metal";
@@ -655,7 +670,7 @@ final class HostedPrefs {
 
     /** What the running system's screen says when its picture was started for another screen than the one it is shown on (HostedScreenActivity). */
     static String otherScreenHint(HostedSystem system) {
-        return system.name + " was started for another screen size. Turn it off and start it again to fill this one.";
+        return Texts.get(R.string.hosted_prefs_other_screen_hint, system.name);
     }
 
     /** A dev build's measuring runs: more arguments for xnuhost, one a line, in this file of the mode's folder. */

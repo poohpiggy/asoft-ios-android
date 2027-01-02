@@ -49,7 +49,7 @@ final class StartConfirm {
         action.setOnClickListener(v -> {
             if (h == StartMemory.Hint.TURN_ON) {
                 MemoryCleaner.setEnabled(a, true);
-                line.setText(StartMemory.TURNED_ON);
+                line.setText(StartMemory.turnedOn());
                 line.setTextColor(Ui.DIM);
                 action.setVisibility(View.GONE);
             } else if (a instanceof MainActivity) {

@@ -98,7 +98,9 @@ final class HostedHomeState {
     }
 
     /** The Details row that opens the report of the crash that stands (iOS 27's card and the others'). */
-    static final String REPORT_CRASH = "Report this crash";
+    static String reportCrash() {
+        return Texts.get(R.string.hosted_home_report_crash_row);
+    }
 
     /** The card's line while a crash of its own stands: the cause, short. */
     static String crashLine(String cause) {
@@ -113,23 +115,25 @@ final class HostedHomeState {
     }
 
     static String engineMissing() {
-        return "The engine (" + HostedRun.ENGINE + ") is not in this build.";
+        return Texts.get(R.string.hosted_panel_no_engine_error, HostedRun.ENGINE);
     }
-
-    static final String BOOTING_LINE = "The desktop comes when the boot is done.";
-    static final String STOPPING_LINE = "Saving macOS's data.";
 
     /** What the first picture is of: the desktop, the watch's clock face, visionOS's home view, iOS 16's and 7's lock screen. */
     static String firstPicture(HostedSystem s) {
-        return s.watch() ? "the clock face" : s.vision() ? "the home view" : s.ios16() || s.ios7() || s.duo() ? "the lock screen" : "the desktop";
+        return Texts.get(s.watch() ? R.string.hosted_home_first_picture_watch
+                : s.vision() ? R.string.hosted_home_first_picture_vision
+                : s.ios16() || s.ios7() || s.duo() ? R.string.hosted_home_first_picture_lock
+                : R.string.hosted_home_first_picture_desktop);
     }
 
     static String bootingLine(HostedSystem s) {
-        return s == HostedSystem.MACOS ? BOOTING_LINE : "The first picture comes when " + firstPicture(s) + " is up.";
+        return s == HostedSystem.MACOS ? Texts.get(R.string.hosted_home_booting_mac_status)
+                : Texts.get(R.string.hosted_home_booting_guest_status, firstPicture(s));
     }
 
     static String stoppingLine(HostedSystem s) {
-        return s == HostedSystem.MACOS ? STOPPING_LINE : "Saving " + (s.watch() ? "the watch" : s.name) + "'s data.";
+        return s.watch() ? Texts.get(R.string.hosted_home_stopping_watch_status)
+                : Texts.get(R.string.hosted_home_stopping_system_status, s.name);
     }
 
     static State decide(Facts f) {
@@ -142,9 +146,9 @@ final class HostedHomeState {
             s.ready = true;
             s.kind = f.stopping ? SystemLine.Kind.STOPPING : f.starting ? SystemLine.Kind.STARTING : SystemLine.Kind.RUNNING;
             String line = f.stopping ? stoppingLine(f.system) : f.starting ? bootingLine(f.system) : low != null ? low : f.dataBytes > 0
-                    ? HostedData.size(f.dataBytes) + " of data" : "";
-            String all = f.stopping ? "xnuhost ends its tasks and syncs the Data store."
-                    : f.starting ? name + " is booting; its first picture comes when " + firstPicture(f.system) + " is up. The log in Details shows how far the boot has got."
+                    ? Texts.get(R.string.hosted_panel_data_size_status, HostedData.size(f.dataBytes)) : "";
+            String all = f.stopping ? Texts.get(R.string.hosted_panel_stopping_detail_body)
+                    : f.starting ? Texts.get(R.string.hosted_home_starting_detail_body, name, firstPicture(f.system))
                     + (data.isEmpty() ? "" : "\n" + data) : low == null ? data : data.isEmpty() ? low : data + "\n" + low;
             // (a run that is up keeps its size in Details: the page's line is the time it has run)
             s.line = f.stopping || f.starting ? line : low != null ? low : "";
@@ -175,12 +179,11 @@ final class HostedHomeState {
         s.ready = why == null;
         s.present = f.setWhole;
         String data = f.dataBytes >= 0 ? HostedData.panelLine(f.dataBytes, f.freeBytes) : "";
-        String last = f.startError != null ? "Did not run: " + firstLines(f.startError, 2) : f.lastRun;
+        String last = f.startError != null ? Texts.get(R.string.hosted_panel_did_not_run_status, firstLines(f.startError, 2)) : f.lastRun;
         String what = f.setWhole ? f.imageName + " · " + HostedImage.gb(f.imageBytes) + "\n" + (data.isEmpty() ? "" : data + "\n") : "";
         int ram = f.ramMiB > 0 ? f.ramMiB : f.system.ramMiB;
-        String how = f.system.guest() ? "RAM " + ram / 1024 + " GB. It runs in the app, next to Android."
-                : "RAM " + ram / 1024 + " GB. Start asks: with root (" + name
-                + " takes the phone over: Android stops while it runs and comes back after it) or without (it runs in the app, next to Android).";
+        String how = f.system.guest() ? Texts.get(R.string.hosted_home_ready_guest_body, ram / 1024)
+                : Texts.get(R.string.hosted_home_ready_mac_body, ram / 1024, name);
         if (why == null && f.updateLine != null) {
             // a set whose kernel or seed is not this build's: the update comes before a start, as iOS 27's, for every system (the
             // starts refuse it too: HostedUpdate.startRefusal); Details has "Start without the update…" once a try did not finish
@@ -241,8 +244,8 @@ final class HostedHomeState {
         } else if (l.buttonKind == HostedSetupHome.Button.SET_UP) {
             s.kind = SystemLine.Kind.NOT_THERE;
             // (how long iOS 7's setup takes is not said: it was not timed on a phone)
-            s.line = f.system.ios7() ? HostedCard.GET_HINT_FROM : HostedCard.GET_HINT;
-            s.full = f.system.ios7() ? HostedGuestFacts.IOS7 : "";
+            s.line = f.system.ios7() ? HostedCard.getHintFrom() : HostedCard.getHint();
+            s.full = f.system.ios7() ? HostedGuestFacts.ios7() : "";
             s.button = HostedSetupHome.setUp();
             s.action = Action.OPEN_SETUP;
         } else {

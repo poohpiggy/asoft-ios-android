@@ -170,9 +170,9 @@ public class HostedIos7Test {
         HostedHomeState.State s = HostedHomeState.decide(f);
         assertEquals(SystemLine.Kind.READY, s.kind);
         assertEquals("on this phone's Snapdragon 8 Elite", s.line);
-        assertTrue(s.full, s.full.contains(HostedGuestFacts.IOS7) && s.full.contains("Last run: yesterday"));
-        assertTrue(HostedGuestFacts.IOS7, HostedGuestFacts.IOS7.contains("iPhone 5s") && HostedGuestFacts.IOS7.contains("No phone calls")
-                && HostedGuestFacts.IOS7.contains("no App Store"));
+        assertTrue(s.full, s.full.contains(HostedGuestFacts.ios7()) && s.full.contains("Last run: yesterday"));
+        assertTrue(HostedGuestFacts.ios7(), HostedGuestFacts.ios7().contains("iPhone 5s") && HostedGuestFacts.ios7().contains("No phone calls")
+                && HostedGuestFacts.ios7().contains("no App Store"));
         // another system's card says nothing of the kind
         HostedHomeState.Facts other = new HostedHomeState.Facts();
         HostedGuestFacts.fill(other, HostedSystem.IOS16, true, null, true, false, true, "x", (id, args) -> "");
@@ -192,7 +192,7 @@ public class HostedIos7Test {
         HostedHomeState.State s = HostedHomeState.decide(f);
         assertEquals(SystemLine.Kind.NOT_THERE, s.kind);
         assertEquals("from Apple", s.line);
-        assertEquals(HostedGuestFacts.IOS7, s.full);
+        assertEquals(HostedGuestFacts.ios7(), s.full);
         assertEquals("Get iOS 7", SystemLine.of(s.kind, "iOS 7", s.line, s.button, 0, true, false).button);
     }
 

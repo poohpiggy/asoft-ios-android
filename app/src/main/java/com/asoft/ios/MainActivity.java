@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
     private TextView quiet;
     private UpdateCheck.Notice updateNotice;
     private CrashReport.Record unseenRecord;
-    private String powerText;
+    private String powerText, powerMenuText;
     private List<QuietLine.Item> quietItems = new ArrayList<>();
     /** What an older version's QEMU systems left on the phone (OldQemuInstall), read off the UI thread in onResume. */
     private volatile List<OldQemuInstall.Found> oldInstalls = new ArrayList<>();
@@ -306,8 +306,7 @@ public class MainActivity extends Activity {
         // what the quiet line did not have room for (an update, a stopped run, the CPU's state) is here, most important first
         for (int i = 1; i < quietItems.size(); i++) {
             final QuietLine.Item it = quietItems.get(i);
-            String shown = it.text.contains(". Tap") ? it.text.substring(0, it.text.indexOf(". Tap")) : it.text;
-            s.row(shown, "", () -> {
+            s.row(it.menuText, "", () -> {
                 if ("update".equals(it.key)) {
                     showUpdateSheet();
                 } else {
@@ -548,10 +547,16 @@ public class MainActivity extends Activity {
 
     private void showPowerWarning() {
         String cap = PowerCheck.capped();
-        powerText = PowerCheck.saverOn(this)
-                ? (cap != null ? getString(R.string.home_power_saver_cap_body, cap) : getString(R.string.home_power_saver_body))
-                : cap != null ? getString(R.string.home_power_cpu_cap_body, cap)
-                : null;
+        if (PowerCheck.saverOn(this)) {
+            powerText = cap != null ? getString(R.string.home_power_saver_cap_body, cap) : getString(R.string.home_power_saver_body);
+            powerMenuText = cap != null ? getString(R.string.home_power_saver_cap_menu_row, cap) : getString(R.string.home_power_saver_menu_row);
+        } else if (cap != null) {
+            powerText = getString(R.string.home_power_cpu_cap_body, cap);
+            powerMenuText = getString(R.string.home_power_cpu_cap_menu_row, cap);
+        } else {
+            powerText = null;
+            powerMenuText = null;
+        }
         refreshQuiet();
     }
 
@@ -564,6 +569,7 @@ public class MainActivity extends Activity {
         UpdateCheck.Notice n = updateNotice;
         if (n != null) {
             items.add(new QuietLine.Item(QuietLine.updateRank(n.level), "update", getString(R.string.home_update_quiet_body, n.tag),
+                    getString(R.string.home_update_menu_row, n.tag),
                     n.level == UpdateCheck.CRITICAL ? RED : n.level == UpdateCheck.IMPORTANT ? ORANGE : Ui.LINK));
         }
         if (unseenRecord != null) {
@@ -575,7 +581,8 @@ public class MainActivity extends Activity {
             }
         }
         if (powerText != null) {
-            items.add(new QuietLine.Item(PowerCheck.saverOn(this) ? QuietLine.RANK_POWER : QuietLine.RANK_CPU, "power", powerText, ORANGE));
+            items.add(new QuietLine.Item(PowerCheck.saverOn(this) ? QuietLine.RANK_POWER : QuietLine.RANK_CPU, "power", powerText,
+                    powerMenuText, ORANGE));
         }
         quietItems = QuietLine.order(items);
         if (quietItems.isEmpty()) {

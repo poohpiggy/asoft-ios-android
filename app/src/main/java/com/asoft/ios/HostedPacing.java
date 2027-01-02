@@ -30,23 +30,29 @@ final class HostedPacing {
     }
 
     static String pacingLabel(int mode) {
-        return clamp(mode) == 0 ? "Off" : String.valueOf(clamp(mode));
+        return clamp(mode) == 0 ? Texts.get(R.string.settings_toggle_off) : String.valueOf(clamp(mode));
     }
 
     static String lockLabel(boolean on) {
-        return on ? "On" : "Off";
+        return Texts.get(on ? R.string.settings_toggle_on : R.string.settings_toggle_off);
+    }
+
+    static String pacingTitle() {
+        return Texts.get(R.string.hosted_pacing_title);
+    }
+
+    static String lockTitle() {
+        return Texts.get(R.string.hosted_pacing_lock_title);
     }
 
     /** The corner menu's lines. */
     static String pacingMenu(int mode) {
-        return "Frame pacing: " + pacingLabel(mode) + "…";
+        return Texts.get(R.string.hosted_setting_menu_item, pacingTitle(), pacingLabel(mode));
     }
 
     static String lockMenu(boolean on) {
-        return "Lock to the panel's refresh: " + lockLabel(on) + "…";
+        return Texts.get(R.string.hosted_setting_menu_item, lockTitle(), lockLabel(on));
     }
-
-    static final String PACING_TITLE = "Frame pacing", LOCK_TITLE = "Lock to the panel's refresh";
 
     /**
      * The choices of the pacing list, in the order of MODES. Frames that would land in the same refresh of the panel are held back
@@ -54,17 +60,20 @@ final class HostedPacing {
      * little more delay). Used from the next start on.
      */
     static String[] pacingChoices() {
-        return new String[] {"Off: frames as iOS makes them",
-                "1: hold a frame that came right after the one before (less delay)",
-                "2: hold every frame that would share a refresh (more frames shown)"};
+        return new String[] {
+                Texts.get(R.string.hosted_pacing_choice_off),
+                Texts.get(R.string.hosted_pacing_choice_1),
+                Texts.get(R.string.hosted_pacing_choice_2)
+        };
     }
 
-    static final String LOCK_EXPLAIN = "Puts iOS's display tick on the panel's own refresh, so that a frame is made for the refresh it "
-            + "will be shown in. It needs a kernel that knows it; with another kernel it changes nothing. Used from the next start on.";
+    static String lockExplain() {
+        return Texts.get(R.string.hosted_pacing_lock_explain);
+    }
 
     /** What a change tells: used from the next start on, or from now (nothing runs). */
     static String chosen(String what, String value, boolean running) {
-        return what + ": " + value + (running ? " from its next start." : ".");
+        return Texts.get(running ? R.string.hosted_pacing_chosen_next_start : R.string.hosted_pacing_chosen_now, what, value);
     }
 
     /**

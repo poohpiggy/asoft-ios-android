@@ -14,7 +14,9 @@ final class HostedGuestFacts {
     }
 
     /** What iOS 7 is and what it does not do: in its Details, set up or not. */
-    static final String IOS7 = "iOS 7.1.2 as an iPhone 5s. No phone calls and no App Store.";
+    static String ios7() {
+        return Texts.get(R.string.hosted_guest_ios7_summary);
+    }
 
     /**
      * Fills @f's updateLine, updateText, extra and cardNote.
@@ -38,7 +40,7 @@ final class HostedGuestFacts {
         }
         f.extra = extra == null ? "" : extra;
         if (sys.ios7()) {
-            f.extra = IOS7 + (f.extra.isEmpty() ? "" : " " + f.extra);
+            f.extra = ios7() + (f.extra.isEmpty() ? "" : " " + f.extra);
             String note = setWhole && us != null ? Ios7Update.note(us.action) : null;
             f.extra += note == null ? "" : " " + note;
         }

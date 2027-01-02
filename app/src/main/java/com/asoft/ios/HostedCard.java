@@ -61,30 +61,38 @@ final class HostedCard {
     }
 
     /** The hint under "Get iOS 27" while its set is not on the phone: from Apple's servers, about an hour (SetupHostedScreen's own estimate). */
-    static final String GET_HINT = "from Apple \u00b7 about an hour";
+    static String getHint() {
+        return Texts.get(R.string.hosted_card_get_hint);
+    }
+
     /** The same without a time, for a system whose setup has none measured. */
-    static final String GET_HINT_FROM = "from Apple";
+    static String getHintFrom() {
+        return Texts.get(R.string.hosted_card_get_hint_from);
+    }
 
     /** The state line's words after "Ready" on the home page: where iOS 27 runs, by the chip's name when this table knows it. */
     static String chipLine(String socModel) {
         String name = socName(socModel);
-        return name == null ? "on this phone's own chip" : "on this phone's " + name;
+        return name == null ? Texts.get(R.string.hosted_card_chip_generic) : Texts.get(R.string.hosted_card_chip_named, name);
     }
 
     /**
      * The state line's words after "Ready" when iOS 27 will be drawn by the CPU only (HostedGate.Verdict.cpuDraw: no Adreno, or
      * a dev build's dev-gate.txt asks for it): the card says it is slow before the tap, the Start dialog (HostedCpuDraw) says why.
      */
-    static final String CPU_DRAW_LINE = "drawn by the CPU only, slow";
+    static String cpuDrawLine() {
+        return Texts.get(R.string.hosted_card_cpu_draw_status);
+    }
 
-    /** {@link #chipLine(String)}, or {@link #CPU_DRAW_LINE} while @cpuDraw. */
+    /** {@link #chipLine(String)}, or {@link #cpuDrawLine()} while @cpuDraw. */
     static String chipLine(String socModel, boolean cpuDraw) {
-        return cpuDraw ? CPU_DRAW_LINE : chipLine(socModel);
+        return cpuDraw ? cpuDrawLine() : chipLine(socModel);
     }
 
     /** The kept start mode in two words, or null while none is kept (the first Start asks). */
     static String modeWord(StartChoice.Mode kept) {
-        return kept == StartChoice.Mode.ROOTED ? "With root" : kept == StartChoice.Mode.ROOTLESS ? "Without root" : null;
+        return kept == StartChoice.Mode.ROOTED ? Texts.get(R.string.hosted_card_mode_with_root)
+                : kept == StartChoice.Mode.ROOTLESS ? Texts.get(R.string.hosted_card_mode_without_root) : null;
     }
 
     /**
@@ -122,8 +130,9 @@ final class HostedCard {
         if (nl >= 0) {
             t = t.substring(0, nl).trim();
         }
-        for (int i = 0; i + 1 < t.length(); i++) {
-            if (t.charAt(i) == '.' && t.charAt(i + 1) == ' ') {
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            if (c == '\u3002' || (c == '.' && i + 1 < t.length() && t.charAt(i + 1) == ' ')) {
                 return t.substring(0, i + 1);
             }
         }

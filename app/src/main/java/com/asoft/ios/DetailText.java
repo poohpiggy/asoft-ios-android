@@ -18,20 +18,29 @@ final class DetailText {
 
     /**
      * A label that carries its value ("Display: automatic...", "Small window: On") as {label, value}: the text before the first
-     * colon followed by a space, and what follows it with a capital first letter. A label without that shape is {label, ""}.
-     * Never splits a long label (a sentence has its colon for another reason): only a short head and a short value.
+     * colon followed by a space (or a full-width colon in CJK locales), and what follows it with a capital first letter. A label
+     * without that shape is {label, ""}. Never splits a long label (a sentence has its colon for another reason): only a short
+     * head and a short value.
      */
     static String[] split(String raw) {
         String t = noEllipsis(raw);
         int i = t.indexOf(": ");
-        if (i > 0 && i <= 40 && t.length() - i - 2 > 0 && t.length() - i - 2 <= 24 && t.indexOf(": ", i + 1) < 0) {
-            String v = t.substring(i + 2).trim();
-            return new String[] {t.substring(0, i), Character.toUpperCase(v.charAt(0)) + v.substring(1)};
+        int sepLen = 2;
+        if (i < 0) {
+            i = t.indexOf('\uff1a');
+            sepLen = 1;
+        }
+        if (i > 0 && i <= 40) {
+            String v = t.substring(i + sepLen).trim();
+            boolean another = sepLen == 2 ? t.indexOf(": ", i + sepLen) >= 0 : t.indexOf('\uff1a', i + sepLen) >= 0;
+            if (!v.isEmpty() && v.length() <= 24 && !another && v.indexOf('\u3002') < 0) {
+                return new String[] {t.substring(0, i).trim(), Character.toUpperCase(v.charAt(0)) + v.substring(1)};
+            }
         }
         return new String[] {t, ""};
     }
 
-    /** The first sentence of @text (up to the first full stop followed by a space or line end, or the first line end). */
+    /** The first sentence of @text (up to the first full stop followed by a space or line end, a CJK full stop, or the first line end). */
     static String firstSentence(String text) {
         String t = text == null ? "" : text.trim();
         for (int i = 0; i < t.length(); i++) {
@@ -39,7 +48,7 @@ final class DetailText {
             if (c == '\n') {
                 return t.substring(0, i).trim();
             }
-            if (c == '.' && (i + 1 == t.length() || t.charAt(i + 1) == ' ' || t.charAt(i + 1) == '\n')) {
+            if (c == '\u3002' || (c == '.' && (i + 1 == t.length() || t.charAt(i + 1) == ' ' || t.charAt(i + 1) == '\n'))) {
                 return t.substring(0, i + 1);
             }
         }
