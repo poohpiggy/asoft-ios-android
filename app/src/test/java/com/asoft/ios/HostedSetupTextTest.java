@@ -35,8 +35,8 @@ public class HostedSetupTextTest {
     public void theHomePanelAndTheSetUpSectionSayNative() {
         // the label that sets iOS 27 apart from the two emulated systems, and the section's name with it
         assertEquals("Native", HostedSetupText.NATIVE_TAG);
-        assertTrue(HostedSetupText.SECTION_NAME.contains("native"));
-        assertTrue(HostedSetupText.SECTION_NAME.contains("experimental"));
+        assertTrue(HostedSetupText.sectionName().contains("native"));
+        assertTrue(HostedSetupText.sectionName().contains("experimental"));
         // what it promises: the phone's own CPU and GPU and no root, and that it is experimental and a dev build
         assertTrue(HostedSetupText.PANEL_SUBTITLE.contains("no root"));
         assertTrue(HostedSetupText.PANEL_SUBTITLE.contains("Experimental"));
@@ -73,7 +73,7 @@ public class HostedSetupTextTest {
         assertEquals("The setup steps are done, but the image set is not whole", HostedSetupText.notWhole(""));
         assertFalse(HostedSetupText.panelDetail(true, "os.img is missing", "/data/hosted27/image").toLowerCase().contains("start"));
         // no word of the four-step days: the seed and the kernel are made by steps now
-        assertFalse(HostedSetupText.PARTIAL.contains("still to come"));
+        assertFalse(HostedSetupText.partial().contains("still to come"));
         // nothing there at all: the way in, and no file path on the home screen
         String none = HostedSetupText.panelDetail(false, "No image set: /data/hosted27/image is not there", "/data/hosted27/image");
         assertTrue(none, none.startsWith("iOS 27 is not set up yet"));

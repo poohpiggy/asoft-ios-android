@@ -345,6 +345,7 @@ final class HostedGuestPanel implements HomeSystem {
         sf.gate = f.gate;
         sf.noPlan = noPlan;
         sf.setWhole = f.setWhole;
+        sf.imageMissing = image != null && image.missing;
         sf.imageProblem = image == null || image.ok ? "" : image.problem;
         sf.started = setupStarted;
         SetupService.State ss = SetupService.state;

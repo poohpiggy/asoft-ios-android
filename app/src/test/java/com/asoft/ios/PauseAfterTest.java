@@ -25,8 +25,8 @@ public class PauseAfterTest {
     public void aPendingRequestOffersToDropIt() {
         assertEquals("Don't pause", PauseAfter.label(false, false, true));
         assertEquals(PauseAfter.Tap.DROP_REQUEST, PauseAfter.tap(false, false, true));
-        assertEquals(PauseAfter.PENDING_TEXT, PauseAfter.status(false, true));
-        assertEquals("It pauses when this step finishes", PauseAfter.PENDING_TEXT);
+        assertEquals(PauseAfter.pendingText(), PauseAfter.status(false, true));
+        assertEquals("It pauses when this step finishes", PauseAfter.pendingText());
     }
 
     @Test

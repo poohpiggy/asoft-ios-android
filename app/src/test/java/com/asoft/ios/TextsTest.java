@@ -6,6 +6,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.Locale;
 
 /** Texts + TestTexts: JVM tests read English strings straight from res/values/strings.xml, and translations keep button states working. */
@@ -128,6 +130,85 @@ public class TextsTest {
             assertArrayEquals(new String[] {"帧率", "60 Hz"}, DetailText.split(HostedPrefs.frameRateMenu(true)));
             assertArrayEquals(new String[] {"帧步调", "关"}, DetailText.split(HostedPacing.pacingMenu(0)));
             assertEquals("未能完全移除：macOS 文件夹中仍有 2 个文件。", HostedMacRemove.done(0, 2));
+        } finally {
+            Texts.use(null);
+        }
+    }
+
+    @Test
+    public void translatedSetupRunStateAndMissingImageWork() {
+        Texts.Source fake = new Texts.Source() {
+            @Override
+            public String string(int id, Object... args) {
+                if (id == R.string.setup_run_pause_button) {
+                    return "暂停";
+                }
+                if (id == R.string.setup_run_getting_title) {
+                    return String.format(Locale.ROOT, "正在获取 %1$s", args);
+                }
+                if (id == R.string.setup_run_download_left_status) {
+                    return String.format(Locale.ROOT, "已下载 %1$s / %2$s · 预计还需 %3$s", args);
+                }
+                if (id == R.string.setup_time_minutes) {
+                    return String.format(Locale.ROOT, "%1$d 分钟", args);
+                }
+                if (id == R.string.common_short_months) {
+                    return "1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月";
+                }
+                if (id == R.string.setup_state_day) {
+                    return String.format(Locale.ROOT, "%2$s%1$d日", args);
+                }
+                if (id == R.string.setup_state_installed_size_date) {
+                    return String.format(Locale.ROOT, "已安装，%1$s，%2$s", args);
+                }
+                if (id == R.string.hosted_panel_setting_up_progress_status) {
+                    return String.format(Locale.ROOT, "%1$s：%2$s", args);
+                }
+                if (id == R.string.home_setup_not_set_up_status) {
+                    return "本机尚未安装";
+                }
+                if (id == R.string.setup_title) {
+                    return "安装";
+                }
+                if (id == R.string.hosted_setup_panel_detail_missing) {
+                    return String.format(Locale.ROOT, "尚未安装 %1$s。“安装”会从 Apple 获取文件（约 %2$d GB）并在本机生成其余内容。", args);
+                }
+                return TestTexts.load().string(id, args);
+            }
+
+            @Override
+            public String plural(int id, int quantity, Object... args) {
+                return TestTexts.load().plural(id, quantity, args);
+            }
+        };
+        Texts.use(fake);
+        try {
+            SetupRun.Input in = new SetupRun.Input();
+            in.name = "iOS 27";
+            in.running = true;
+            in.n = 1;
+            in.m = 8;
+            in.size = 7_400_000_000L;
+            in.got = 3_100_000_000L;
+            in.mbps = 1.8;
+            SetupRun.Model m = SetupRun.of(in);
+            assertEquals("正在获取 iOS 27", m.title);
+            assertEquals("暂停", m.button);
+            assertEquals("已下载 3.1 GB / 7.4 GB · 预计还需 40 分钟", m.left);
+
+            long nov12 = ZonedDateTime.of(2026, 11, 12, 12, 0, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli();
+            assertEquals("11月12日", SetupState.day(nov12));
+            assertEquals("已安装，6.4 GB，11月12日", SetupState.line(true, false, false, null, "6.4 GB", SetupState.day(nov12)));
+
+            HostedSetupHome.Facts sf = new HostedSetupHome.Facts();
+            sf.system = HostedSystem.MACOS;
+            sf.imageMissing = true;
+            sf.imageProblem = "未找到镜像目录";
+            HostedSetupHome.Line line = HostedSetupHome.line(sf);
+            assertEquals(HostedSetupHome.Button.SET_UP, line.buttonKind);
+            assertEquals("安装", line.button);
+            String detail = HostedSetupText.panelDetail(HostedSystem.IOS27, false, true, "未找到镜像目录", "/data/hosted27/image");
+            assertTrue(detail, detail.startsWith("尚未安装 iOS 27。") && !detail.contains("/data/hosted27/image"));
         } finally {
             Texts.use(null);
         }

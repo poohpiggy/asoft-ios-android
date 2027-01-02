@@ -24,8 +24,8 @@ final class SetupRun {
         /** The download: bytes got of size, and its speed in MB/s (0 when it is not running). */
         long got, size;
         double mbps;
-        /** The primary button's word from the setup's own logic (PauseAfter.label): "Pause", "Resume", "Pause after this step" ... */
-        String buttonWord = "Pause";
+        /** The primary button's word from the setup's own logic (PauseAfter.label): null defaults to Pause. */
+        String buttonWord;
     }
 
     /** What the page shows. */
@@ -46,45 +46,46 @@ final class SetupRun {
         int percent = Math.round(overall * 100);
         m.centre = in.m > 0 ? percent + "%" : "";
         if (!in.running && in.error != null) {
-            m.title = "It stopped";
+            m.title = Texts.get(R.string.setup_run_stopped_title);
             m.now = in.error;
-            m.button = "Try again";
+            m.button = Texts.get(R.string.common_try_again);
             m.stall = true;
             m.centre = in.m > 0 ? percent + "%" : "";
             return m;
         }
         if (in.running && in.waitingForNetwork) {
-            m.title = "No internet";
-            m.now = "It goes on by itself when the phone is online again.";
+            m.title = Texts.get(R.string.setup_run_no_internet_title);
+            m.now = Texts.get(R.string.setup_run_no_internet_body);
             m.stall = true;
-            m.centre = "Waiting";
+            m.centre = Texts.get(R.string.setup_run_waiting_status);
         } else if (in.running && in.waitingForWifi) {
-            m.title = "Waiting for Wi-Fi";
-            m.now = "Download on Wi-Fi only is on. It goes on by itself on Wi-Fi.";
+            m.title = Texts.get(R.string.setup_run_waiting_wifi_title);
+            m.now = Texts.get(R.string.setup_run_waiting_wifi_body);
             m.stall = true;
             m.wifiWait = true;
-            m.centre = "Waiting";
+            m.centre = Texts.get(R.string.setup_run_waiting_status);
         } else if (in.running && in.held) {
-            m.title = "On hold";
+            m.title = Texts.get(R.string.setup_run_on_hold_title);
             m.now = in.holdNote != null ? in.holdNote
-                    : in.paused ? "Paused." : "The phone is hot. It goes on by itself when it cools down.";
+                    : Texts.get(in.paused ? R.string.setup_run_paused_sentence : R.string.setup_run_hot_body);
             m.stall = true;
-            m.centre = "Paused";
+            m.centre = Texts.get(R.string.setup_hosted_paused_status);
         } else if (in.running && in.paused) {
-            m.title = "Paused";
-            m.now = "What came stays. Resume goes on from there.";
+            m.title = Texts.get(R.string.setup_hosted_paused_status);
+            m.now = Texts.get(R.string.setup_run_paused_body);
             m.stall = true;
-            m.centre = "Paused";
+            m.centre = Texts.get(R.string.setup_hosted_paused_status);
         } else {
-            m.title = "Getting " + in.name;
-            m.now = in.pauseAfter ? PauseAfter.PENDING_TEXT : in.text == null || in.text.isEmpty() ? "Working" : in.text;
+            m.title = Texts.get(R.string.setup_run_getting_title, in.name);
+            m.now = in.pauseAfter ? PauseAfter.pendingText()
+                    : in.text == null || in.text.isEmpty() ? Texts.get(R.string.setup_run_working_status) : in.text;
             if (in.size > 0 && in.mbps > 0) {
-                m.left = String.format(Locale.ROOT, "%s of %s · about %s left", gb(in.got), gb(in.size), minutes((in.size - in.got) / 1e6 / in.mbps));
+                m.left = Texts.get(R.string.setup_run_download_left_status, gb(in.got), gb(in.size), minutes((in.size - in.got) / 1e6 / in.mbps));
             } else if (in.m > 0) {
-                m.left = "Step " + in.n + " of " + in.m;
+                m.left = Texts.get(R.string.setup_run_step_of_status, in.n, in.m);
             }
         }
-        m.button = in.buttonWord;
+        m.button = in.buttonWord != null ? in.buttonWord : PauseAfter.pause();
         return m;
     }
 
@@ -96,10 +97,10 @@ final class SetupRun {
     /** "less than a minute", "40 min", "1 h 5 min". */
     static String minutes(double s) {
         if (s < 60) {
-            return "a minute";
+            return Texts.get(R.string.setup_run_a_minute);
         }
         long m = Math.round(s / 60);
-        return m < 60 ? m + " min" : (m / 60) + " h " + (m % 60) + " min";
+        return m < 60 ? Texts.get(R.string.setup_time_minutes, m) : Texts.get(R.string.setup_time_hours_minutes, m / 60, m % 60);
     }
 
     /** The part of the ring that is filled by @value (0 to 10 parts) for part @i: 0 to 1. */

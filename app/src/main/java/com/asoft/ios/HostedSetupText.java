@@ -23,14 +23,19 @@ final class HostedSetupText {
     static final String PANEL_SUBTITLE = "Runs on the phone's own CPU and GPU, no root. Experimental.";
 
     /** The Set up section's name. */
-    static final String SECTION_NAME = "iOS 27 native (experimental)";
+    static String sectionName() {
+        return Texts.get(R.string.hosted_setup_section_name, HostedSystem.IOS27.name);
+    }
 
     /** The steps are done and the set is not complete (HostedImage.check fails): the part that does not change with what is wrong. */
-    static final String PARTIAL = "The setup steps are done, but the image set is not whole";
+    static String partial() {
+        return Texts.get(R.string.hosted_setup_partial_status);
+    }
 
-    /** PARTIAL, then what the image check found (@problem, HostedImage.Check.problem). */
+    /** partial(), then what the image check found (@problem, HostedImage.Check.problem). */
     static String notWhole(String problem) {
-        return problem == null || problem.isEmpty() ? PARTIAL : PARTIAL + ": " + problem;
+        return problem == null || problem.isEmpty() ? partial()
+                : Texts.get(R.string.hosted_panel_setting_up_progress_status, partial(), problem);
     }
 
     /** What the screens call a member of the IPSW, by its role in the plan (HostedSetupPlan.Member.role). */
@@ -77,7 +82,8 @@ final class HostedSetupText {
     }
 
     static String banner(HostedSystem system, boolean setOk) {
-        return setOk ? system.name + "'s image set is made. Start it from the home screen." : PARTIAL + ".";
+        return setOk ? Texts.get(R.string.hosted_setup_banner_done, system.name)
+                : Texts.get(R.string.hosted_setup_partial_sentence);
     }
 
     /** The notification the finished run leaves. */
@@ -86,7 +92,7 @@ final class HostedSetupText {
     }
 
     static String notification(HostedSystem system, boolean setOk) {
-        return setOk ? system.name + "'s image set is made: open " + Brand.NAME + " and start " + system.name : PARTIAL;
+        return setOk ? Texts.get(R.string.hosted_setup_notification_done, system.name, Brand.NAME) : partial();
     }
 
     /**
@@ -99,15 +105,19 @@ final class HostedSetupText {
     }
 
     static String panelDetail(HostedSystem system, boolean filesIn, String problem, String path) {
+        return panelDetail(system, filesIn, problem != null && problem.startsWith(NOTHING), problem, path);
+    }
+
+    static String panelDetail(HostedSystem system, boolean filesIn, boolean missing, String problem, String path) {
         if (filesIn) {
             return notWhole(problem);
         }
-        if (problem.startsWith(NOTHING)) {
+        if (missing) {
             // nothing there at all: the way in, with no file path on the home screen
-            return system.name + " is not set up yet. Set up fetches it from Apple (about " + (system.ios27() ? "11" : system.duo() || system.vision() ? "13" : "14")
-                    + " GB) and makes the rest on this phone.";
+            int gb = system.ios27() ? 11 : system.duo() || system.vision() ? 13 : 14;
+            return Texts.get(R.string.hosted_setup_panel_detail_missing, system.name, gb);
         }
-        return problem + "\nSet up fetches the set from Apple, or a set copied by hand goes in " + path;
+        return Texts.get(R.string.hosted_setup_panel_detail_incomplete, problem, path);
     }
 
     /** What HostedImage.check says when the image folder is not there (the start of its text). */

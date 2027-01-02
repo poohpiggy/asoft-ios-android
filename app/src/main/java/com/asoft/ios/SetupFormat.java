@@ -18,13 +18,13 @@ final class SetupFormat {
     static View logButtons(Activity a, LinearLayout to, java.util.function.Supplier<String> id) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        TextView share = Ui.link(a, "Share log", Ui.LINK, v -> {
+        TextView share = Ui.link(a, a.getString(R.string.record_notice_share_link), Ui.LINK, v -> {
             CrashReport.Record r = CrashReport.find(a, id.get());
             if (r != null) {
                 CrashReport.share(a, r);
             }
         });
-        TextView report = Ui.link(a, "Report on GitHub", Ui.LINK, v -> {
+        TextView report = Ui.link(a, a.getString(R.string.logs_report_button), Ui.LINK, v -> {
             CrashReport.Record r = CrashReport.find(a, id.get());
             if (r != null) {
                 CrashReport.openIssue(a, r);
@@ -46,9 +46,9 @@ final class SetupFormat {
 
     static String minutes(double s) {
         if (s < 60) {
-            return "less than a minute";
+            return Texts.get(R.string.setup_format_less_than_a_minute);
         }
         long m = Math.round(s / 60);
-        return m < 60 ? m + " min" : (m / 60) + " h " + (m % 60) + " min";
+        return m < 60 ? Texts.get(R.string.setup_time_minutes, m) : Texts.get(R.string.setup_time_hours_minutes, m / 60, m % 60);
     }
 }

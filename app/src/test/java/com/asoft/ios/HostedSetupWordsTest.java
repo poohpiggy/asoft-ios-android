@@ -43,7 +43,7 @@ public class HostedSetupWordsTest {
         assertEquals("Installing iOS 27", HostedSetupWords.title(I, false));
         assertEquals("the iOS 27 setup", HostedSetupWords.setupName(I, false));
         assertEquals("the iOS 27 update", HostedSetupWords.setupName(I, true));
-        assertEquals(HostedSetupText.SECTION_NAME, HostedSetupWords.sectionName(I));
+        assertEquals(HostedSetupText.sectionName(), HostedSetupWords.sectionName(I));
         assertTrue(HostedSetupWords.details(I, null).startsWith("iOS 27.0.1 for the hosted mode, from Apple's own servers: about 11.4 GB"));
         assertEquals("11.4 GB from Apple, about an hour. Keep the phone on its charger.", HostedSetupWords.idleInfo(I, null));
         assertEquals("iOS 27 is on: turn it off before the setup.", HostedSetupWords.isOn(I));
