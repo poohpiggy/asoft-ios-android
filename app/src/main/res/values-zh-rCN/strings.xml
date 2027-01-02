@@ -1285,4 +1285,75 @@
     <string name="start_memory_sentence_rootless">%1$s 将在此应用内与 Android 并行运行。</string>
     <string name="hosted_rules_only_one_system">一次只能运行一个系统</string>
     <string name="hosted_rules_only_one_ios">一次只能运行一个 iOS</string>
+
+    <!-- Shared action and month names reused across setup and details -->
+    <string name="common_try_again">重试</string>
+    <!-- Twelve comma-separated short month names from January to December -->
+    <string name="common_short_months">1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月</string>
+
+    <!-- Setup ring page, state lines, shared formatters, pause-after and slow-core notes (SetupRun, SetupState, SetupFormat, PauseAfter, SlowCores) -->
+    <string name="setup_run_stopped_title">已停止</string>
+    <string name="setup_run_no_internet_title">无网络连接</string>
+    <string name="setup_run_no_internet_body">手机恢复联网后将自动继续。</string>
+    <string name="setup_run_waiting_status">等待中</string>
+    <string name="setup_run_waiting_wifi_title">等待 Wi-Fi</string>
+    <string name="setup_run_waiting_wifi_body">已开启“仅在 Wi-Fi 下下载”，连接 Wi-Fi 后将自动继续。</string>
+    <string name="setup_run_on_hold_title">已暂挂</string>
+    <string name="setup_run_paused_sentence">已暂停。</string>
+    <string name="setup_run_hot_body">手机温度较高，降温后将自动继续。</string>
+    <string name="setup_run_paused_body">已下载的内容会保留，点击“继续”即可从断点续传。</string>
+    <!-- %1$s: system name -->
+    <string name="setup_run_getting_title">正在获取 %1$s</string>
+    <string name="setup_run_working_status">处理中</string>
+    <!-- %1$s: downloaded size; %2$s: total download size; %3$s: remaining time phrase -->
+    <string name="setup_run_download_left_status">已下载 %1$s / %2$s · 预计还需 %3$s</string>
+    <!-- %1$d: current step number; %2$d: total steps -->
+    <string name="setup_run_step_of_status">第 %1$d / %2$d 步</string>
+    <string name="setup_run_a_minute">1 分钟</string>
+    <string name="setup_format_less_than_a_minute">不足 1 分钟</string>
+    <!-- %1$d: minutes -->
+    <string name="setup_time_minutes">%1$d 分钟</string>
+    <!-- %1$d: hours; %2$d: remaining minutes -->
+    <string name="setup_time_hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <!-- %1$d: current step number; %2$d: total steps -->
+    <string name="setup_state_progress">第 %1$d / %2$d 步</string>
+    <!-- %1$d: current step number; %2$d: total steps; %3$d: step percentage -->
+    <string name="setup_state_progress_pct">第 %1$d / %2$d 步，%3$d%%</string>
+    <string name="setup_state_installed">已安装</string>
+    <!-- %1$s: image size or install date -->
+    <string name="setup_state_installed_one">已安装，%1$s</string>
+    <!-- %1$s: image size; %2$s: install date -->
+    <string name="setup_state_installed_size_date">已安装，%1$s，%2$s</string>
+    <!-- %1$s: step progress string -->
+    <string name="setup_state_stopped_at">已停在%1$s</string>
+    <string name="setup_state_not_set_up">未安装</string>
+    <!-- %1$d: day of month; %2$s: short month name from common_short_months -->
+    <string name="setup_state_day">%2$s%1$d日</string>
+    <string name="pause_after_pending_status">此步骤完成后将暂停</string>
+    <string name="pause_after_dont_pause_button">取消暂停预约</string>
+    <string name="pause_after_this_step_button">此步骤后暂停</string>
+    <string name="setup_slow_cores_note">息屏期间，Android 仅将安装任务分配到了手机的小核上，导致速度慢了数倍。请保持亮屏并停留在当前应用。</string>
+
+    <!-- Hosted setup section headers, banners, notifications and idle lines (HostedSetupText, HostedSetupWords) -->
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_section_name">%1$s 原生模式（实验性）</string>
+    <string name="hosted_setup_partial_status">安装步骤已完成，但镜像集不完整</string>
+    <string name="hosted_setup_partial_sentence">安装步骤已完成，但镜像集不完整。</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_banner_done">%1$s 的镜像集已制作完成。请从主屏幕启动。</string>
+    <!-- %1$s: system name; %2$s: brand name -->
+    <string name="hosted_setup_notification_done">%1$s 的镜像集已制作完成：打开 %2$s 即可启动 %1$s</string>
+    <!-- %1$s: system name; %2$d: approximate download size in GB -->
+    <string name="hosted_setup_panel_detail_missing">尚未安装 %1$s。“安装”会从 Apple 获取文件（约 %2$d GB）并在本机生成其余内容。</string>
+    <!-- %1$s: image check problem; %2$s: target folder path -->
+    <string name="hosted_setup_panel_detail_incomplete">%1$s\n可通过“安装”从 Apple 获取镜像集，或将手动复制的镜像集放入 %2$s</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_title_done">%1$s 的镜像集已制作完成</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_title_installing">正在安装 %1$s</string>
+    <!-- %1$s: download size (such as 11.4 GB) -->
+    <string name="hosted_setup_idle_info_gb">需从 Apple 下载约 %1$s，耗时约 1 小时。请保持手机充电。</string>
+    <string name="hosted_setup_idle_info_generic">从 Apple 获取，耗时约 1 小时。请保持手机充电。</string>
+    <!-- %1$s: running system name -->
+    <string name="hosted_setup_system_is_on">%1$s 正在运行：请先关闭后再进行安装。</string>
 </resources>

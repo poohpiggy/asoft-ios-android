@@ -1370,4 +1370,78 @@
     <string name="start_memory_sentence_rootless">%1$s runs in this app, next to Android.</string>
     <string name="hosted_rules_only_one_system">Only one system at a time</string>
     <string name="hosted_rules_only_one_ios">Only one iOS at a time</string>
+
+    <!-- Shared action and month names reused across setup and details (SetupRun, SetupState). -->
+    <string name="common_try_again">Try again</string>
+    <!-- Twelve comma-separated short month names from January to December -->
+    <string name="common_short_months">Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec</string>
+
+    <!-- Setup ring page, state lines, shared formatters, pause-after and slow-core notes (SetupRun, SetupState, SetupFormat, PauseAfter, SlowCores).
+         Reuses setup_run_pause_button, setup_hosted_paused_status, setup_hosted_resume_button, hosted_panel_setting_up_status,
+         hosted_panel_setting_up_progress_status, record_notice_share_link and logs_report_button. -->
+    <string name="setup_run_stopped_title">It stopped</string>
+    <string name="setup_run_no_internet_title">No internet</string>
+    <string name="setup_run_no_internet_body">It goes on by itself when the phone is online again.</string>
+    <string name="setup_run_waiting_status">Waiting</string>
+    <string name="setup_run_waiting_wifi_title">Waiting for Wi-Fi</string>
+    <string name="setup_run_waiting_wifi_body">Download on Wi-Fi only is on. It goes on by itself on Wi-Fi.</string>
+    <string name="setup_run_on_hold_title">On hold</string>
+    <string name="setup_run_paused_sentence">Paused.</string>
+    <string name="setup_run_hot_body">The phone is hot. It goes on by itself when it cools down.</string>
+    <string name="setup_run_paused_body">What came stays. Resume goes on from there.</string>
+    <!-- %1$s: system name -->
+    <string name="setup_run_getting_title">Getting %1$s</string>
+    <string name="setup_run_working_status">Working</string>
+    <!-- %1$s: downloaded size; %2$s: total download size; %3$s: remaining time phrase -->
+    <string name="setup_run_download_left_status">%1$s of %2$s · about %3$s left</string>
+    <!-- %1$d: current step number; %2$d: total steps -->
+    <string name="setup_run_step_of_status">Step %1$d of %2$d</string>
+    <string name="setup_run_a_minute">a minute</string>
+    <string name="setup_format_less_than_a_minute">less than a minute</string>
+    <!-- %1$d: minutes -->
+    <string name="setup_time_minutes">%1$d min</string>
+    <!-- %1$d: hours; %2$d: remaining minutes -->
+    <string name="setup_time_hours_minutes">%1$d h %2$d min</string>
+    <!-- %1$d: current step number; %2$d: total steps -->
+    <string name="setup_state_progress">step %1$d of %2$d</string>
+    <!-- %1$d: current step number; %2$d: total steps; %3$d: step percentage -->
+    <string name="setup_state_progress_pct">step %1$d of %2$d, %3$d%%</string>
+    <string name="setup_state_installed">Set up</string>
+    <!-- %1$s: image size or install date -->
+    <string name="setup_state_installed_one">Set up, %1$s</string>
+    <!-- %1$s: image size; %2$s: install date -->
+    <string name="setup_state_installed_size_date">Set up, %1$s, %2$s</string>
+    <!-- %1$s: step progress string -->
+    <string name="setup_state_stopped_at">Stopped at %1$s</string>
+    <string name="setup_state_not_set_up">Not set up</string>
+    <!-- %1$d: day of month; %2$s: short month name from common_short_months -->
+    <string name="setup_state_day">%1$d %2$s</string>
+    <string name="pause_after_pending_status">It pauses when this step finishes</string>
+    <string name="pause_after_dont_pause_button">Don\'t pause</string>
+    <string name="pause_after_this_step_button">Pause after this step</string>
+    <string name="setup_slow_cores_note">While the screen was off, Android gave the setup only the phone\'s slow cores, so it runs several times slower. Keep the screen on and this app open.</string>
+
+    <!-- Hosted setup section headers, banners, notifications and idle lines (HostedSetupText, HostedSetupWords).
+         Reuses home_setup_setting_up_status and hosted_panel_setting_up_progress_status. -->
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_section_name">%1$s native (experimental)</string>
+    <string name="hosted_setup_partial_status">The setup steps are done, but the image set is not whole</string>
+    <string name="hosted_setup_partial_sentence">The setup steps are done, but the image set is not whole.</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_banner_done">%1$s\'s image set is made. Start it from the home screen.</string>
+    <!-- %1$s: system name; %2$s: brand name -->
+    <string name="hosted_setup_notification_done">%1$s\'s image set is made: open %2$s and start %1$s</string>
+    <!-- %1$s: system name; %2$d: approximate download size in GB -->
+    <string name="hosted_setup_panel_detail_missing">%1$s is not set up yet. Set up fetches it from Apple (about %2$d GB) and makes the rest on this phone.</string>
+    <!-- %1$s: image check problem; %2$s: target folder path -->
+    <string name="hosted_setup_panel_detail_incomplete">%1$s\nSet up fetches the set from Apple, or a set copied by hand goes in %2$s</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_title_done">%1$s\'s image set is made</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_setup_title_installing">Installing %1$s</string>
+    <!-- %1$s: download size (such as 11.4 GB) -->
+    <string name="hosted_setup_idle_info_gb">%1$s from Apple, about an hour. Keep the phone on its charger.</string>
+    <string name="hosted_setup_idle_info_generic">From Apple, about an hour. Keep the phone on its charger.</string>
+    <!-- %1$s: running system name -->
+    <string name="hosted_setup_system_is_on">%1$s is on: turn it off before the setup.</string>
 </resources>

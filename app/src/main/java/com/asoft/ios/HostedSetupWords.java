@@ -226,10 +226,10 @@ final class HostedSetupWords {
 
     /** The notification's title of a setup run of @s, running or @done. iOS 27's are the old ones. */
     static String title(HostedSystem s, boolean done) {
-        if (s.ios27()) {
-            return done ? "iOS 27's image set is made" : "Installing iOS 27";
+        if (done) {
+            return Texts.get(R.string.hosted_setup_title_done, s.name);
         }
-        return done ? s.name + "'s image set is made" : "Setting up " + s.name;
+        return Texts.get(s.ios27() ? R.string.hosted_setup_title_installing : R.string.home_setup_setting_up_status, s.name);
     }
 
     /** "the iOS 27 setup" and "the macOS update": what runs, for the app's own end (AppExit). */
@@ -246,7 +246,7 @@ final class HostedSetupWords {
     // -- the setup page's section -----------------------------------------------------------------------------------
 
     static String sectionName(HostedSystem s) {
-        return s.ios27() ? HostedSetupText.SECTION_NAME : s.name + " native (experimental)";
+        return Texts.get(R.string.hosted_setup_section_name, s.name);
     }
 
     /** The section's first Details paragraph. iOS 27's is the one the screen always had. */
@@ -327,7 +327,13 @@ final class HostedSetupWords {
 
     /** The section's idle info line. */
     static String idleInfo(HostedSystem s, HostedSetupPlan plan) {
-        return downloadLine(s, plan) + ". Keep the phone on its charger.";
+        if (s.ios27()) {
+            return Texts.get(R.string.hosted_setup_idle_info_gb, "11.4 GB");
+        }
+        if (plan == null) {
+            return Texts.get(R.string.hosted_setup_idle_info_generic);
+        }
+        return Texts.get(R.string.hosted_setup_idle_info_gb, gb(plan.downloadBytes() + (plan.rooms == null ? 0 : plan.rooms.download)));
     }
 
     /** What the setup downloads and how long it takes, as the section's idle info says it: "11.4 GB from Apple, about an hour". */
@@ -338,7 +344,7 @@ final class HostedSetupWords {
 
     /** "macOS is on: turn it off before the setup." */
     static String isOn(HostedSystem on) {
-        return on.name + " is on: turn it off before the setup.";
+        return Texts.get(R.string.hosted_setup_system_is_on, on.name);
     }
 
     /** The setup page's line under the actions while the system's data is on the phone and its set is not. */

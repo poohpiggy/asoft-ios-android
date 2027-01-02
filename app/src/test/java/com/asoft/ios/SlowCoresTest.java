@@ -31,7 +31,7 @@ public class SlowCoresTest {
     @Test
     public void slowCoresNoteAppearsWithTheScreenOffAndStaysUntilAFastCoreIsBack() {
         String note = SlowCores.slowCoresNote(null, false, true);
-        assertEquals(SlowCores.SLOW_CORES_NOTE, note);
+        assertEquals(SlowCores.slowCoresNote(), note);
         assertTrue(note, note.startsWith("While the screen was off, Android gave the setup only the phone's slow cores"));
         // the user wakes the phone to read it: it stays while the cores stay slow
         assertEquals(note, SlowCores.slowCoresNote(note, true, true));

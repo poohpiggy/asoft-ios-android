@@ -387,7 +387,8 @@ final class HostedPanel implements HomeSystem {
             if (why == null && !image.ok) {
                 // the set is missing or not whole: Set up makes it (and a set copied in by hand works as well)
                 needsSet = true;
-                why = HostedSetupText.panelDetail(filesIn, image.problem, HostedRun.image(HostedRun.root(activity)).getPath());
+                why = HostedSetupText.panelDetail(HostedSystem.IOS27, filesIn, image.missing, image.problem,
+                        HostedRun.image(HostedRun.root(activity)).getPath());
             } else if (why == null && !engine) {
                 why = activity.getString(R.string.hosted_panel_no_engine_error, HostedRun.ENGINE);
             }

@@ -33,6 +33,8 @@ final class HostedSetupHome {
         boolean noPlan;
         /** HostedImage.check: the set is whole (made here or copied from a PC). */
         boolean setWhole;
+        /** HostedImage.check: the image folder is not there at all (nothing set up yet). */
+        boolean imageMissing;
         /** The check's words when it is not whole. */
         String imageProblem = "";
         /** A setup of this system was begun here and has not finished (PhoneSetupHosted.started). */
@@ -72,7 +74,7 @@ final class HostedSetupHome {
 
         /** The whole line as one sentence (the rebrand's one state line). */
         String text() {
-            return detail.isEmpty() ? status : status + ": " + detail;
+            return detail.isEmpty() ? status : Texts.get(R.string.hosted_panel_setting_up_progress_status, status, detail);
         }
 
         boolean hasButton() {
@@ -125,7 +127,7 @@ final class HostedSetupHome {
             // the phone cannot run it: the gate's words, as the system's own card says them, and a way to ask again
             return new Line(Texts.get(R.string.rooted_state_not_ready_word), HostedCard.first(f.gate), Tone.PLAIN, checkAgain(), Action.CHECK, Button.CHECK_AGAIN, true);
         }
-        if (f.imageProblem.startsWith(HostedSetupText.NOTHING)) {
+        if (f.imageMissing || f.imageProblem.startsWith(HostedSetupText.NOTHING)) {
             return new Line(notSetUp(), "", Tone.PLAIN, setUp(), Action.OPEN_SETUP, Button.SET_UP, true);
         }
         // something is in the image folder that is not a whole set and not a setup's: the card's old words say where it goes

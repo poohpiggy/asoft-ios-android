@@ -45,7 +45,8 @@ final class SetupState {
 
     /** "step 3 of 12, 42%": the percent only when there is one (@pct below 0: none). */
     static String progress(int n, int m, int pct) {
-        return "step " + n + " of " + m + (pct >= 0 ? ", " + pct + "%" : "");
+        return pct >= 0 ? Texts.get(R.string.setup_state_progress_pct, n, m, pct)
+                : Texts.get(R.string.setup_state_progress, n, m);
     }
 
     /** What a running setup of one system says, for @plan, or null when no step list is known. */
@@ -65,20 +66,26 @@ final class SetupState {
     /** The state line of a system on the setup page; @progress is progress(), @size and @date may be empty. */
     static String line(boolean installed, boolean running, boolean paused, String progress, String size, String date) {
         if (running) {
-            String p = progress == null || progress.isEmpty() ? "" : ": " + progress;
-            return (paused ? "Paused" : "Setting up") + p;
+            String state = Texts.get(paused ? R.string.setup_hosted_paused_status : R.string.hosted_panel_setting_up_status);
+            return progress == null || progress.isEmpty() ? state
+                    : Texts.get(R.string.hosted_panel_setting_up_progress_status, state, progress);
         }
         if (installed) {
-            StringBuilder b = new StringBuilder("Set up");
-            if (size != null && !size.isEmpty()) {
-                b.append(", ").append(size);
+            boolean hasSize = size != null && !size.isEmpty();
+            boolean hasDate = date != null && !date.isEmpty();
+            if (hasSize && hasDate) {
+                return Texts.get(R.string.setup_state_installed_size_date, size, date);
             }
-            if (date != null && !date.isEmpty()) {
-                b.append(", ").append(date);
+            if (hasSize) {
+                return Texts.get(R.string.setup_state_installed_one, size);
             }
-            return b.toString();
+            if (hasDate) {
+                return Texts.get(R.string.setup_state_installed_one, date);
+            }
+            return Texts.get(R.string.setup_state_installed);
         }
-        return progress != null && !progress.isEmpty() ? "Stopped at " + progress : "Not set up";
+        return progress != null && !progress.isEmpty() ? Texts.get(R.string.setup_state_stopped_at, progress)
+                : Texts.get(R.string.setup_state_not_set_up);
     }
 
     /** "12 Nov" of a file's time, "" without one. */
@@ -87,7 +94,11 @@ final class SetupState {
             return "";
         }
         java.time.LocalDate d = java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault()).toLocalDate();
-        return d.getDayOfMonth() + " " + d.getMonth().getDisplayName(java.time.format.TextStyle.SHORT, Locale.ENGLISH);
+        String[] months = Texts.get(R.string.common_short_months).split(",", -1);
+        int m = d.getMonthValue() - 1;
+        String month = months.length == 12 && !months[m].isEmpty()
+                ? months[m] : d.getMonth().getDisplayName(java.time.format.TextStyle.SHORT, Locale.ENGLISH);
+        return Texts.get(R.string.setup_state_day, d.getDayOfMonth(), month);
     }
 
     // -- what feeds it

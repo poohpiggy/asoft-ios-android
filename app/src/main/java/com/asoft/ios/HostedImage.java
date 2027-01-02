@@ -45,6 +45,8 @@ final class HostedImage {
     static final class Check {
         /** Every listed file is there at its size and the roles are all listed. */
         final boolean ok;
+        /** The image folder is not there at all (nothing set up yet). */
+        final boolean missing;
         /** The first thing wrong, in words for the screen ("" when ok). */
         final String problem;
         /** Everything wrong, one line each (at most 12). */
@@ -56,7 +58,12 @@ final class HostedImage {
         final int files;
 
         Check(List<String> problems, String name, long bytes, int files) {
+            this(problems, name, bytes, files, false);
+        }
+
+        Check(List<String> problems, String name, long bytes, int files, boolean missing) {
             this.ok = problems.isEmpty();
+            this.missing = missing;
             this.problems = problems;
             this.problem = problems.isEmpty() ? "" : problems.get(0) + (problems.size() > 1 ? " (and " + (problems.size() - 1) + " more)" : "");
             this.name = name;
@@ -90,7 +97,7 @@ final class HostedImage {
         List<String> problems = new ArrayList<>();
         if (!dir.isDirectory()) {
             problems.add("No image set: " + dir.getPath() + " is not there");
-            return new Check(problems, "", 0, 0);
+            return new Check(problems, "", 0, 0, true);
         }
         File mf = new File(dir, MANIFEST);
         String text;

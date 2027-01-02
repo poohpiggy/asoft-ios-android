@@ -753,7 +753,7 @@ final class SetupHostedScreen {
         } else if (running && s.paused) {
             details.setText(R.string.setup_hosted_paused_detail_status);
         } else if (running && s.pauseAfter) {
-            details.setText(PauseAfter.PENDING_TEXT);
+            details.setText(PauseAfter.pendingText());
         } else {
             details.setText(fetching && !s.fromFile ? a.getString(R.string.setup_hosted_finding_servers_status) : "");
         }

@@ -11,7 +11,13 @@ final class PauseAfter {
     enum Tap { RESUME, PAUSE, PAUSE_AFTER, DROP_REQUEST }
 
     /** The status line while the request waits for the step to end. */
-    static final String PENDING_TEXT = "It pauses when this step finishes";
+    static String pendingText() {
+        return Texts.get(R.string.pause_after_pending_status);
+    }
+
+    static String pause() {
+        return Texts.get(R.string.setup_run_pause_button);
+    }
 
     private PauseAfter() {
     }
@@ -33,21 +39,21 @@ final class PauseAfter {
     /** The button's text for the same three facts, as the screens show it for a running setup. */
     static String label(boolean paused, boolean pausableNow, boolean requested) {
         switch (tap(paused, pausableNow, requested)) {
-            case RESUME: return "Resume";
-            case PAUSE: return "Pause";
-            case DROP_REQUEST: return "Don't pause";
-            default: return "Pause after this step";
+            case RESUME: return Texts.get(R.string.setup_hosted_resume_button);
+            case PAUSE: return pause();
+            case DROP_REQUEST: return Texts.get(R.string.pause_after_dont_pause_button);
+            default: return Texts.get(R.string.pause_after_this_step_button);
         }
     }
 
     /** The status line while a request waits; empty otherwise (paused already, or the step can pause at once). */
     static String status(boolean paused, boolean requested) {
-        return requested && !paused ? PENDING_TEXT : "";
+        return requested && !paused ? pendingText() : "";
     }
 
     /** The notification's text: the step's own, with the pending request after it. */
     static String noteText(String text, boolean requested, boolean paused) {
-        return requested && !paused ? text + "\n" + PENDING_TEXT : text;
+        return requested && !paused ? text + "\n" + pendingText() : text;
     }
 
     /** Whether the service accepts a request now: a setup runs, it is not paused or pausing, and the step cannot pause at once. */

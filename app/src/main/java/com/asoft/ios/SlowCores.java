@@ -97,8 +97,9 @@ final class SlowCores {
     }
 
     /** The note while QEMU has slow cores only after the screen went off: read when the user wakes the phone, so in the past. */
-    static final String SLOW_CORES_NOTE = "While the screen was off, Android gave the setup only the phone's slow cores, so it "
-            + "runs several times slower. Keep the screen on and this app open.";
+    static String slowCoresNote() {
+        return Texts.get(R.string.setup_slow_cores_note);
+    }
 
     /**
      * The slow-cores note after a look at the phone (@current: the note so far, null without one). It appears when the
@@ -110,6 +111,6 @@ final class SlowCores {
         if (!onlySlow) {
             return null;
         }
-        return screenOn ? current : SLOW_CORES_NOTE;
+        return screenOn ? current : slowCoresNote();
     }
 }
