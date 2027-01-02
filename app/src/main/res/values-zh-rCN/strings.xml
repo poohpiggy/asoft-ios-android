@@ -1356,4 +1356,95 @@
     <string name="hosted_setup_idle_info_generic">从 Apple 获取，耗时约 1 小时。请保持手机充电。</string>
     <!-- %1$s: running system name -->
     <string name="hosted_setup_system_is_on">%1$s 正在运行：请先关闭后再进行安装。</string>
+
+    <!-- Child process limit screen, warnings and Wireless debugging reachability (HostedLimitText, HostedAdbReach) -->
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_why_ios27">%1$s 会以此应用的 %2$s 个小进程运行（每个内部任务对应一个）。Android 12 及以上系统会在子进程超过 %3$d 个时将其终止，导致 %1$s 启动后很快中断。因此，本应用只有在检测到该限制已解除后才会启动 %1$s：在开启此限制的手机上实测，启动 1 分钟后切出应用会一次性终止其 140 个进程中的 108 个。</string>
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_why_other">%1$s 会以此应用的 %2$s 个小进程运行（每个内部任务对应一个）。Android 12 及以上系统会在子进程超过 %3$d 个时将其终止，导致 %1$s 启动后很快中断。因此，本应用只有在检测到该限制已解除后才会启动 %1$s：在开启此限制的手机上以 iOS 27 实测，启动 1 分钟后切出应用会一次性终止其 140 个进程中的 108 个。</string>
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_warning_ios27">%1$s 会以此应用的 %2$s 个小进程运行（每个内部任务对应一个）。Android 12 及以上系统会在子进程超过 %3$d 个时将其终止。开启此限制时，只要本应用离开屏幕或切回屏幕，Android 就可能像断电一样立即终止 %1$s。在开启限制的手机上实测：启动 1 分钟后切出应用会一次性终止 iOS 27 140 个进程中的 108 个；而若停留在前台直至 Android 下一次检查进程（约每 5 分钟一次），之后再切出则未被终止。</string>
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_warning_other">%1$s 会以此应用的 %2$s 个小进程运行（每个内部任务对应一个）。Android 12 及以上系统会在子进程超过 %3$d 个时将其终止。开启此限制时，只要本应用离开屏幕或切回屏幕，Android 就可能像断电一样立即终止 %1$s。在开启限制的手机上以 iOS 27 实测：启动 1 分钟后切出应用会一次性终止其 140 个进程中的 108 个；而若停留在前台直至 Android 下一次检查进程（约每 5 分钟一次），之后再切出则未被终止。</string>
+    <string name="hosted_limit_warning_head">如果仍然启动</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_start_anyway_button">仍然启动 %1$s</string>
+    <!-- %1$s: system name; %2$s: system short name (iOS, macOS, etc.) -->
+    <string name="hosted_limit_warning_advice">• 启动后的前 10 分钟请让 %1$s 保持在前台：前几分钟 %2$s 仍在陆续启动任务，需要等到 Android 完成下一次检查之后。小窗模式也可能被视为离开屏幕。\n• 之后风险会降低但并未消除：如果离开屏幕前不久 %2$s 刚启动了大量新任务（例如打开了多个应用），仍可能被终止。\n• 一旦被终止，%2$s 尚未保存的内容将会丢失。</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_panel_warning_in_force">Android 的子进程限制已开启，这会导致 %1$s 中断。点击“启动”查看解除方法。</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_panel_warning_assumed">启动 %1$s 前必须解除 Android 的子进程限制，应用目前未检测到已解除。点击“启动”查看方法。</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_panel_warning_cannot_lift">此手机无法解除 Android 的子进程限制（管理员禁用了开发者选项），离开屏幕时 Android 可能会终止 %1$s。点击“启动”查看注意事项。</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_refusal_in_force">Android 的子进程限制已开启：%1$s 会因此中断。请先解除（点击首页的“启动”查看方法）。</string>
+    <string name="hosted_limit_refusal_assumed">必须先解除 Android 的子进程限制，应用目前未检测到已解除。点击首页的“启动”查看方法。</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_refusal_cannot_lift">此手机无法解除 Android 的子进程限制（管理员禁用了开发者选项），因此只能从警告页面启动 %1$s：点击首页的“启动”查看。</string>
+    <string name="hosted_limit_headline_in_force">Android 子进程限制已开启</string>
+    <string name="hosted_limit_headline_assumed">需要解除 Android 子进程限制</string>
+    <string name="hosted_limit_headline_cannot_lift">此手机无法解除 Android 子进程限制</string>
+    <string name="hosted_limit_headline_lifted">Android 子进程限制已解除</string>
+    <!-- %1$s: Android setting name; %2$s: setting value -->
+    <string name="hosted_limit_flag_setting_decides">系统设置 %1$s 为 %2$s（Android 会优先读取此项，早于开发者选项中的开关）</string>
+    <!-- %1$s: switch state phrase -->
+    <string name="hosted_limit_flag_dev_switch">开发者选项中的“停用子进程限制”为%1$s</string>
+    <string name="hosted_limit_flag_switch_not_on">未开启（据应用所能读取的状态）</string>
+    <string name="hosted_limit_flag_switch_on">开启</string>
+    <string name="hosted_limit_flag_switch_off">关闭</string>
+    <!-- %1$s: Android setting name; %2$s: setting value or not set -->
+    <string name="hosted_limit_flag_android12">系统设置 %1$s 为 %2$s（Android 12 会忽略此项）</string>
+    <!-- %1$s: Android setting name; %2$s: setting value or not set -->
+    <string name="hosted_limit_flag_setting">系统设置 %1$s 为 %2$s</string>
+    <string name="hosted_limit_not_set">未设置</string>
+    <!-- %1$d: current child process limit; %2$s: monitor flag phrase -->
+    <string name="hosted_limit_finding_in_force">通过无线调试读取：限制为 %1$d 个子进程，且%2$s。</string>
+    <!-- %1$d: default child process limit; %2$s: monitor flag phrase -->
+    <string name="hosted_limit_finding_in_force_default">通过无线调试读取：限制为 %1$d 个子进程（Android 默认值，未设置其他数值），且%2$s。</string>
+    <!-- %1$s: monitor flag phrase; %2$s: Wireless debugging pairing status phrase -->
+    <string name="hosted_limit_finding_assumed">应用未检测到限制已解除：%1$s。限制数值只能通过 adb 读取，而%2$s，因此不能视作已解除。</string>
+    <string name="hosted_limit_finding_cannot_lift">此手机的开发者选项已被管理员禁用（工作资料或设备策略），因此开关和无线调试都无法解除该限制。</string>
+    <!-- %1$d: lifted child process limit; %2$s: system name -->
+    <string name="hosted_limit_finding_lifted">通过无线调试读取：限制为 %1$d，已足够 %2$s 使用。</string>
+    <!-- %1$s: monitor flag phrase -->
+    <string name="hosted_limit_finding_monitor_off">读取结果：%1$s，因此 Android 不会终止子进程。</string>
+    <string name="hosted_limit_finding_no_limit">此 Android 版本没有该限制。</string>
+    <string name="hosted_limit_switch_unseen_note">如果已打开开关但此页面仍未检测到，说明此手机不允许应用读取该开关。请在下方配对无线调试，应用将通过它读取。</string>
+    <string name="hosted_limit_switch_reset_note">只要不关闭开发者选项本身，此设置就会一直生效；若关闭开发者选项，Android 会将其还原，此页面也会再次出现。</string>
+    <string name="hosted_limit_step_1">点击下方的“打开开发者选项”。</string>
+    <string name="hosted_limit_step_2">找到“停用子进程限制”（位于列表中的“应用”区域，或搜索“子进程”）并将其开启。</string>
+    <string name="hosted_limit_step_3">返回此页面并点击“重新检查”。</string>
+    <!-- %1$s: device_config namespace; %2$s: device_config key; %3$d: lifted limit value -->
+    <string name="hosted_limit_no_switch_android12">Android 12 的系统设置中没有此开关，且仅限制数值生效，应用只能通过 adb 读取该数值。请使用下方的无线调试方式，由应用修改并回读数值。也可以用电脑的 adb 设置（adb shell device_config put %1$s %2$s %3$d），但仍需在下方完成配对以便应用检测到。</string>
+    <!-- %1$s: Android version label (12L or 13); %2$s: global setting name -->
+    <string name="hosted_limit_no_switch_other">Android %1$s 的系统设置中没有此开关。请使用下方的无线调试方式，或在电脑上通过 adb 运行：adb shell settings put global %2$s false（完成后点击“重新检查”）。</string>
+    <string name="hosted_limit_lift_button_paired">帮我解除限制…</string>
+    <string name="hosted_limit_lift_button_unpaired">配对无线调试以帮我解除限制</string>
+    <string name="hosted_limit_pairing_not_paired">此应用尚未配对无线调试</string>
+    <!-- %1$s: why Wireless debugging cannot be reached -->
+    <string name="hosted_limit_pairing_unreachable">此应用已配对无线调试，但当前无法连接（%1$s）</string>
+    <string name="hosted_limit_pairing_unread">此应用已配对无线调试，但尚未通过其读取（请点击“重新检查”）</string>
+    <string name="hosted_limit_lift_offer_unpaired">完成配对后，本应用可通过无线调试自行设置（Android 11 及以上；开发者选项 > 无线调试 > 使用配对码配对设备）。修改任何设置前应用都会先征求您的确认。</string>
+    <!-- %1$s: pairing status sentence with unreachable reason -->
+    <string name="hosted_limit_lift_offer_unreachable">%1$s。请先处理（打开 Wi-Fi，并在开发者选项中打开无线调试），然后点击“重新检查”。修改任何设置前应用都会先征求您的确认。</string>
+    <string name="hosted_limit_lift_offer_paired">此应用已配对无线调试。修改任何设置前应用都会先征求您的确认。</string>
+    <string name="hosted_limit_confirm_title">解除 Android 子进程限制？</string>
+    <string name="hosted_limit_confirm_earlier_prefix">本应用此前已修改过这些设置且尚未还原（或上次修改中途中断）。点击“还原”仍会恢复至首次修改前的原始值。\n\n</string>
+    <!-- %1$d: Android default child process limit -->
+    <string name="hosted_limit_confirm_max_not_set">未设置（Android 默认值 %1$d）</string>
+    <!-- %1$s: optional earlier-change paragraph; %2$s: namespace; %3$s: key; %4$s: current limit value; %5$d: new limit value; %6$s: global setting name; %7$s: current global setting value -->
+    <string name="hosted_limit_confirm_body">%1$s本应用将通过无线调试配对（本机 adb shell）修改两项全局系统设置：\n\n• device_config %2$s %3$s：当前为 %4$s，改为 %5$d\n• 全局设置 %6$s：当前为 %7$s，改为 false\n\n其效果等同于 Android 14 及以上系统中“开发者选项 > 停用子进程限制”：Android 将不再终止任何应用的子进程（不仅限于本应用）。\n\n如需还原：点击此页面的“还原”，应用会将两项恢复为修改前的原值。Android 也可能自行重置第一项，届时此页面会再次出现。</string>
+    <!-- %1$s: error detail -->
+    <string name="hosted_limit_result_error">操作失败：%1$s</string>
+    <string name="hosted_limit_result_lifted">已完成：Android 将不再终止此应用的子进程。点击“还原”可恢复两项设置。</string>
+    <string name="hosted_limit_result_still_on">设置已写入，但回读结果仍显示限制已开启。请稍后点击“重新检查”，或改用开发者选项中的开关。</string>
+    <string name="hosted_limit_undo_done">两项设置均已恢复为应用修改前的原值。</string>
+    <string name="hosted_limit_undo_offer">本应用此前修改过这些设置。点击“还原”可将其恢复原状。</string>
+    <string name="hosted_adb_needs_android_11">无线调试需要 Android 11 及以上系统</string>
+    <string name="hosted_adb_not_paired">应用尚未配对无线调试</string>
+    <string name="hosted_adb_key_refused">手机不再接受应用密钥，需要重新配对</string>
+    <string name="hosted_adb_no_wifi">手机未连接无线调试所需的 Wi-Fi</string>
+    <string name="hosted_adb_switched_off">开发者选项中的无线调试已关闭</string>
+    <string name="hosted_adb_no_answer">adb 未响应</string>
 </resources>

@@ -213,4 +213,38 @@ public class TextsTest {
             Texts.use(null);
         }
     }
+
+    @Test
+    public void translatedChildProcessLimitAndAdbReachWork() {
+        Texts.Source fake = new Texts.Source() {
+            @Override
+            public String string(int id, Object... args) {
+                if (id == R.string.hosted_adb_no_wifi) {
+                    return "手机未连接无线调试所需的 Wi-Fi";
+                }
+                if (id == R.string.hosted_limit_pairing_unreachable) {
+                    return String.format(Locale.ROOT, "此应用已配对无线调试，但当前无法连接（%1$s）", args);
+                }
+                if (id == R.string.hosted_limit_lift_offer_unreachable) {
+                    return String.format(Locale.ROOT, "%1$s。请先处理（打开 Wi-Fi，并在开发者选项中打开无线调试），然后点击“重新检查”。", args);
+                }
+                return TestTexts.load().string(id, args);
+            }
+
+            @Override
+            public String plural(int id, int quantity, Object... args) {
+                return TestTexts.load().plural(id, quantity, args);
+            }
+        };
+        Texts.use(fake);
+        try {
+            HostedAdbReach.Facts af = new HostedAdbReach.Facts();
+            af.paired = true;
+            af.wifi = 0;
+            String offer = HostedLimitText.liftOffer(true, HostedAdbReach.cannot(af));
+            assertTrue(offer, offer.startsWith("此应用已配对无线调试，但当前无法连接（手机未连接无线调试所需的 Wi-Fi）。"));
+        } finally {
+            Texts.use(null);
+        }
+    }
 }

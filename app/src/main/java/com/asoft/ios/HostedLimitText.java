@@ -16,26 +16,10 @@ final class HostedLimitText {
     static final String HOW_TO_LIFT_SHORT = "Developer options > \"Disable child process restrictions\" (Android 14 and later) lifts it,"
             + " and Start on the home screen shows the other ways.";
 
-    /** What the limit is and why @s meets it; no full stop, the sentence goes on. */
-    private static String what(HostedSystem s) {
-        return s.name + " runs as " + s.taskProcesses + " small processes of this app, one for each of its own tasks. Android 12 and later"
-                + " end an app's child processes past a limit of " + HostedPhantom.ANDROID_DEFAULT;
-    }
-
-    /**
-     * The one measurement the app has of what Android does under the limit, which is iOS 27's (a Galaxy S25 with the limit on,
-     * 2026-11-23: 108 of its 140 processes ended at once when the app was left a minute after Start). Another system says it
-     * is that one's number, and does not borrow it as its own.
-     */
-    private static String measured(HostedSystem s, boolean capital) {
-        return (capital ? "Measured" : "measured") + (s.ios27() ? " on a phone with the limit on" : " with iOS 27 on a phone with the limit on");
-    }
-
     /** What the limit is and why @s meets it, and why the app starts @s only once it sees the limit lifted. */
     static String why(HostedSystem s) {
-        return what(s) + ", so " + s.name + " would be cut off soon after it starts."
-                + " That is why the app starts " + s.name + " only once it sees the limit lifted: " + measured(s, false) + ", leaving the app"
-                + " a minute after Start ended 108 of its 140 processes at once.";
+        return Texts.get(s.ios27() ? R.string.hosted_limit_why_ios27 : R.string.hosted_limit_why_other,
+                s.name, s.taskProcesses, HostedPhantom.ANDROID_DEFAULT);
     }
 
     /**
@@ -44,17 +28,17 @@ final class HostedLimitText {
      * leaving after Android's first pass over the app's processes, which came 4 min 7 s after that start).
      */
     static String warning(HostedSystem s) {
-        return what(s) + ". With that limit on, Android can end " + s.name + " at once, the way a power cut would, when this app"
-                + " leaves the screen or comes back to it. " + measured(s, true) + ": leaving the app a minute after Start ended 108"
-                + " of " + (s.ios27() ? "iOS 27's" : "its") + " 140 processes at once, and a run that stayed on the screen until Android's next look at the app's processes"
-                + " (about every five minutes) was not ended when the app was left after that.";
+        return Texts.get(s.ios27() ? R.string.hosted_limit_warning_ios27 : R.string.hosted_limit_warning_other,
+                s.name, s.taskProcesses, HostedPhantom.ANDROID_DEFAULT);
     }
 
     /** The heading over {@link #warningAdvice} and the button under it. */
-    static final String WARNING_HEAD = "If you start it anyway";
+    static String warningHead() {
+        return Texts.get(R.string.hosted_limit_warning_head);
+    }
 
     static String startAnyway(HostedSystem s) {
-        return "Start " + s.name + " anyway";
+        return Texts.get(R.string.hosted_limit_start_anyway_button, s.name);
     }
 
     /**
@@ -63,12 +47,7 @@ final class HostedLimitText {
      * window counts as leaving was not measured.
      */
     static String warningAdvice(HostedSystem s) {
-        String g = s.shortName;
-        return "• Keep " + s.name + " on the screen for the first ten minutes after Start: " + g + " is still starting its tasks during the first few,"
-                + " and Android's next look has to come after that. The small window may count as leaving.\n"
-                + "• After that the risk is smaller, not gone: it comes back when " + g + " has started many new tasks (several apps opened)"
-                + " shortly before this app leaves the screen.\n"
-                + "• What " + g + " had not saved when it happens is lost.";
+        return Texts.get(R.string.hosted_limit_warning_advice, s.name, s.shortName);
     }
 
     /** After a cut on a phone where the limit cannot be lifted, in place of {@link #HOW_TO_LIFT_SHORT}: there is no way out to name. */
@@ -80,14 +59,13 @@ final class HostedLimitText {
     /** The panel's warning line under a phone that passes the gate; null when the limit is no concern. */
     static String panelWarning(HostedPhantom.State st, HostedSystem s) {
         if (st == HostedPhantom.State.IN_FORCE) {
-            return "Android's limit on child processes is on, which would cut " + s.name + " off. Start shows how to lift it.";
+            return Texts.get(R.string.hosted_limit_panel_warning_in_force, s.name);
         }
         if (st == HostedPhantom.State.ASSUMED_ON) {
-            return "Android's limit on child processes has to be lifted before " + s.name + " starts, and the app does not see it lifted. Start shows how.";
+            return Texts.get(R.string.hosted_limit_panel_warning_assumed, s.name);
         }
         if (st == HostedPhantom.State.CANNOT_LIFT) {
-            return "Android's limit on child processes cannot be lifted on this phone (its administrator blocks Developer options), so Android"
-                    + " may end " + s.name + " when the app leaves the screen. Start shows what to expect.";
+            return Texts.get(R.string.hosted_limit_panel_warning_cannot_lift, s.name);
         }
         return null;
     }
@@ -103,42 +81,43 @@ final class HostedLimitText {
      */
     static String refusal(HostedPhantom.State st, boolean warned, HostedSystem s) {
         if (st == HostedPhantom.State.IN_FORCE) {
-            return "Android's limit on child processes is on: " + s.name + " would be cut off. Lift it first (Start on the home screen shows how).";
+            return Texts.get(R.string.hosted_limit_refusal_in_force, s.name);
         }
         if (st == HostedPhantom.State.ASSUMED_ON) {
-            return "Android's limit on child processes has to be lifted first, and the app does not see it lifted. Start on the home screen shows how.";
+            return Texts.get(R.string.hosted_limit_refusal_assumed);
         }
         if (st == HostedPhantom.State.CANNOT_LIFT && !warned) {
-            return "Android's limit on child processes cannot be lifted here (this phone's administrator blocks Developer options), so " + s.name
-                    + " starts only from its warning: Start on the home screen shows it.";
+            return Texts.get(R.string.hosted_limit_refusal_cannot_lift, s.name);
         }
         return null;
     }
 
     /** The screen's heading. */
     static String headline(HostedPhantom.State s) {
-        return s == HostedPhantom.State.IN_FORCE ? "Android's child process limit is on"
-                : s == HostedPhantom.State.ASSUMED_ON ? "Android's child process limit has to be lifted"
-                : s == HostedPhantom.State.CANNOT_LIFT ? "Android's child process limit cannot be lifted here"
-                : "Android's child process limit is lifted";
+        return Texts.get(s == HostedPhantom.State.IN_FORCE ? R.string.hosted_limit_headline_in_force
+                : s == HostedPhantom.State.ASSUMED_ON ? R.string.hosted_limit_headline_assumed
+                : s == HostedPhantom.State.CANNOT_LIFT ? R.string.hosted_limit_headline_cannot_lift
+                : R.string.hosted_limit_headline_lifted);
     }
 
     /** The monitor flag as the app read it, in the words of this Android (the switch where there is one, else the setting). */
     private static String flagWords(HostedPhantom.Reading r) {
         String f = r.monitorInForce();
+        String notSet = Texts.get(R.string.hosted_limit_not_set);
         switch (HostedPhantom.waysFor(r.sdk)) {
             case DEVELOPER_SWITCH:
                 if (r.settingDecides()) {
                     // Android reads the setting before the switch's property: a setting that is there decides, whatever the switch says
-                    return "the setting " + HostedPhantom.FLAG + " is " + f + ", which Android reads before the switch in Developer options";
+                    return Texts.get(R.string.hosted_limit_flag_setting_decides, HostedPhantom.FLAG, f);
                 }
                 // the switch ON means the limit is lifted (the property reads "false"): never say "the switch is off" for the flag
-                return "\"Disable child process restrictions\" in Developer options is "
-                        + (f == null ? "not on, as far as the app can read" : f.equals("false") ? "on" : "off");
+                String state = Texts.get(f == null ? R.string.hosted_limit_flag_switch_not_on
+                        : f.equals("false") ? R.string.hosted_limit_flag_switch_on : R.string.hosted_limit_flag_switch_off);
+                return Texts.get(R.string.hosted_limit_flag_dev_switch, state);
             case NUMBER_BY_ADB:
-                return "the setting " + HostedPhantom.FLAG + " is " + (f == null ? "not set" : f) + " (Android 12 ignores it)";
+                return Texts.get(R.string.hosted_limit_flag_android12, HostedPhantom.FLAG, f == null ? notSet : f);
             default:
-                return "the setting " + HostedPhantom.FLAG + " is " + (f == null ? "not set" : f);
+                return Texts.get(R.string.hosted_limit_flag_setting, HostedPhantom.FLAG, f == null ? notSet : f);
         }
     }
 
@@ -146,22 +125,20 @@ final class HostedLimitText {
     static String finding(HostedPhantom.State st, HostedPhantom.Reading r, HostedSystem sys) {
         switch (st) {
             case IN_FORCE:
-                return "Read through Wireless debugging: the limit is " + r.limit() + " child processes"
-                        + (r.maxRead && r.max < 0 ? " (Android's own, nothing sets another)" : "") + ", and " + flagWords(r) + ".";
+                return Texts.get(r.maxRead && r.max < 0 ? R.string.hosted_limit_finding_in_force_default : R.string.hosted_limit_finding_in_force,
+                        r.limit(), flagWords(r));
             case ASSUMED_ON:
-                return "The app does not see the limit lifted: " + flagWords(r) + ". The limit's number can only be read through adb, and "
-                        + pairingNow(r.paired, r.adbFailure) + ", so the limit does not count as lifted.";
+                return Texts.get(R.string.hosted_limit_finding_assumed, flagWords(r), pairingNow(r.paired, r.adbFailure));
             case CANNOT_LIFT:
-                return "Developer options are blocked on this phone by its administrator (a work profile or a device policy), so neither the"
-                        + " switch nor Wireless debugging can lift the limit.";
+                return Texts.get(R.string.hosted_limit_finding_cannot_lift);
             case LIFTED:
-                return "Read through Wireless debugging: the limit is " + r.limit() + ", enough for " + sys.name + ".";
+                return Texts.get(R.string.hosted_limit_finding_lifted, r.limit(), sys.name);
             case MONITOR_OFF:
-                return "Read: " + flagWords(r) + ", so Android does not end child processes.";
+                return Texts.get(R.string.hosted_limit_finding_monitor_off, flagWords(r));
             case SKIPPED:
                 return "Not checked: dev-gate.txt names \"phantom\".";
             default:
-                return "This Android has no such limit.";
+                return Texts.get(R.string.hosted_limit_finding_no_limit);
         }
     }
 
@@ -181,24 +158,24 @@ final class HostedLimitText {
      * app read the switch, and Wireless debugging reads it.
      */
     static String switchUnseenNote() {
-        return "If the switch is on and this screen still does not see it, this phone does not let apps read that switch."
-                + " Pair Wireless debugging below and the app reads it through that.";
+        return Texts.get(R.string.hosted_limit_switch_unseen_note);
     }
 
     /**
      * Under the steps: what switches it back. Settings' own code does that when Developer options are turned off (Android 14 to 17,
      * PhantomProcessPreferenceController.onDeveloperOptionsSwitchDisabled), and the next Start then finds the limit on again.
      */
-    static final String SWITCH_RESET_NOTE = "It stays on until Developer options themselves are switched off: Android then switches it back,"
-            + " and this screen returns.";
+    static String switchResetNote() {
+        return Texts.get(R.string.hosted_limit_switch_reset_note);
+    }
 
     /** The numbered steps of the Settings way for this Android; empty where there is no switch (Android 12 and 13). */
     static List<String> settingsSteps(int sdk) {
         List<String> steps = new ArrayList<>();
         if (sdk >= HostedPhantom.SWITCH_SDK) {
-            steps.add("Tap Open Developer options below.");
-            steps.add("Find \"Disable child process restrictions\" (in the Apps part of the list, or search for \"child process\") and switch it on.");
-            steps.add("Come back here and tap Check again.");
+            steps.add(Texts.get(R.string.hosted_limit_step_1));
+            steps.add(Texts.get(R.string.hosted_limit_step_2));
+            steps.add(Texts.get(R.string.hosted_limit_step_3));
         }
         return steps;
     }
@@ -207,18 +184,15 @@ final class HostedLimitText {
     static String noSwitchNote(int sdk) {
         if (sdk < HostedPhantom.FLAG_SDK) {
             // Android 12 has no monitor flag: only the number counts, and an app can read that only through adb
-            return "Android 12 has no switch for this in Settings, and only the limit's number counts there, which an app can read only"
-                    + " through adb. Use the Wireless debugging way below: the app sets the number and reads it back. A computer's adb"
-                    + " can set it as well (adb shell device_config put " + HostedPhantom.MAX_NAMESPACE + " " + HostedPhantom.MAX_KEY + " "
-                    + HostedPhantom.LIFTED_MAX + "), but the app still needs the pairing below to see it.";
+            return Texts.get(R.string.hosted_limit_no_switch_android12,
+                    HostedPhantom.MAX_NAMESPACE, HostedPhantom.MAX_KEY, HostedPhantom.LIFTED_MAX);
         }
-        return "Android " + (sdk >= 33 ? "13" : "12L") + " has no switch for this in Settings. Use the Wireless debugging way below,"
-                + " or from a computer with adb: adb shell settings put global " + HostedPhantom.FLAG + " false (then Check again).";
+        return Texts.get(R.string.hosted_limit_no_switch_other, sdk >= 33 ? "13" : "12L", HostedPhantom.FLAG);
     }
 
     /** The button of the app's own way, by whether the pairing is there. */
     static String liftButton(boolean paired) {
-        return paired ? "Lift it for me…" : "Pair Wireless debugging to lift it for me";
+        return Texts.get(paired ? R.string.hosted_limit_lift_button_paired : R.string.hosted_limit_lift_button_unpaired);
     }
 
     /**
@@ -228,31 +202,25 @@ final class HostedLimitText {
      */
     static String pairingNow(boolean paired, String unreachable) {
         if (!paired) {
-            return "this app is not paired with Wireless debugging";
+            return Texts.get(R.string.hosted_limit_pairing_not_paired);
         }
         if (unreachable != null) {
-            return "this app is paired with Wireless debugging but cannot reach it now (" + unreachable + ")";
+            return Texts.get(R.string.hosted_limit_pairing_unreachable, unreachable);
         }
-        return "this app is paired with Wireless debugging but has not read through it yet (tap Check again)";
+        return Texts.get(R.string.hosted_limit_pairing_unread);
     }
 
     /** What the way through Wireless debugging is, under its button; @unreachable: why a paired app cannot reach it now (null: not known to be out of reach). */
     static String liftOffer(boolean paired, String unreachable) {
         if (!paired) {
-            return "The app can set it itself through Wireless debugging, once you have paired it (Android 11 and later; Developer options"
-                    + " > Wireless debugging > Pair device with pairing code). It asks you before it changes anything.";
+            return Texts.get(R.string.hosted_limit_lift_offer_unpaired);
         }
         if (unreachable != null) {
             String s = pairingNow(true, unreachable);
-            return Character.toUpperCase(s.charAt(0)) + s.substring(1) + ". Fix that (Wi-Fi on, Wireless debugging on in Developer options)"
-                    + " and tap Check again. It asks you before it changes anything.";
+            String cap = s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
+            return Texts.get(R.string.hosted_limit_lift_offer_unreachable, cap);
         }
-        return "The app is paired with Wireless debugging. It asks you before it changes anything.";
-    }
-
-    /** "now: X" for a value read through adb; @read false: it could not be read. */
-    private static String now(boolean read, String v) {
-        return !read ? "could not be read" : v == null ? "not set" : v;
+        return Texts.get(R.string.hosted_limit_lift_offer_paired);
     }
 
     /**
@@ -265,33 +233,30 @@ final class HostedLimitText {
 
     /** As above; @appliedEarlier: the app lifted the limit before and has not undone it, so Undo goes back to the values from before that. */
     static String confirmBody(HostedPhantom.AdbRead before, boolean appliedEarlier) {
-        String max = before.max < 0 ? "not set (Android's own " + HostedPhantom.ANDROID_DEFAULT + ")" : String.valueOf(before.max);
-        return (appliedEarlier ? "The app changed these settings earlier and has not undone it (or that change stopped half way). Undo still"
-                + " goes back to the values from before the first change.\n\n" : "")
-                + "The app will change two settings of the whole phone through its Wireless debugging pairing (adb's shell on this phone):\n\n"
-                + "• device_config " + HostedPhantom.MAX_NAMESPACE + " " + HostedPhantom.MAX_KEY + ": now " + max + ", becomes "
-                + HostedPhantom.LIFTED_MAX + "\n"
-                + "• global setting " + HostedPhantom.FLAG + ": now " + now(true, before.monitor) + ", becomes false\n\n"
-                + "That has the same effect as Developer options > \"Disable child process restrictions\" on Android 14 and later: Android stops"
-                + " ending the child processes of every app, not only this one's.\n\n"
-                + "To undo it: tap Undo on this screen (the app puts both back to what they are now)."
-                + " Android can also reset the first one by itself; this screen comes back then.";
+        String max = before.max < 0
+                ? Texts.get(R.string.hosted_limit_confirm_max_not_set, HostedPhantom.ANDROID_DEFAULT)
+                : String.valueOf(before.max);
+        String prefix = appliedEarlier ? Texts.get(R.string.hosted_limit_confirm_earlier_prefix) : "";
+        String monitor = before.monitor == null ? Texts.get(R.string.hosted_limit_not_set) : before.monitor;
+        return Texts.get(R.string.hosted_limit_confirm_body, prefix, HostedPhantom.MAX_NAMESPACE, HostedPhantom.MAX_KEY,
+                max, HostedPhantom.LIFTED_MAX, HostedPhantom.FLAG, monitor);
     }
 
-    static final String CONFIRM_TITLE = "Lift Android's child process limit?";
+    static String confirmTitle() {
+        return Texts.get(R.string.hosted_limit_confirm_title);
+    }
 
     /** The result of a lift, after the read that checks it. */
     static String liftResult(boolean lifted, String error) {
         if (error != null) {
-            return "It did not work: " + error;
+            return Texts.get(R.string.hosted_limit_result_error, error);
         }
-        return lifted ? "Done: Android no longer ends this app's child processes. Undo puts both settings back."
-                : "The settings were written, but a read afterwards still shows the limit on. Check again in a moment, or use Developer options.";
+        return Texts.get(lifted ? R.string.hosted_limit_result_lifted : R.string.hosted_limit_result_still_on);
     }
 
     /** The undo's result. */
     static String undoResult(String error) {
-        return error != null ? "It did not work: " + error : "Both settings are back to what they were before the app changed them.";
+        return error != null ? Texts.get(R.string.hosted_limit_result_error, error) : Texts.get(R.string.hosted_limit_undo_done);
     }
 
     /** "switch X, limit N" for a read, as the undo's message says it. */
@@ -307,6 +272,6 @@ final class HostedLimitText {
 
     /** What the screen says about a lift the app did earlier (null: it did none). */
     static String undoOffer(boolean appliedByApp) {
-        return appliedByApp ? "The app changed these settings earlier. Undo puts them back to what they were." : null;
+        return appliedByApp ? Texts.get(R.string.hosted_limit_undo_offer) : null;
     }
 }

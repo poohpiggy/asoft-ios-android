@@ -437,7 +437,7 @@ public class HostedPhantomTest {
         assertTrue(a, a.contains("smaller, not gone"));
         assertTrue(a, a.endsWith("• What iOS had not saved when it happens is lost."));
         assertEquals("Start iOS 27 anyway", HostedLimitText.startAnyway(HostedSystem.IOS27));
-        assertEquals("If you start it anyway", HostedLimitText.WARNING_HEAD);
+        assertEquals("If you start it anyway", HostedLimitText.warningHead());
     }
 
     @Test
@@ -536,7 +536,7 @@ public class HostedPhantomTest {
         String s = HostedLimitText.finding(HostedPhantom.State.ASSUMED_ON, bySetting, HostedSystem.IOS27);
         assertTrue(s, s.contains("the setting settings_enable_monitor_phantom_procs is true, which Android reads before the switch in Developer options"));
         assertFalse(s, s.contains("restrictions\" in Developer options is on"));
-        assertTrue(HostedLimitText.SWITCH_RESET_NOTE, HostedLimitText.SWITCH_RESET_NOTE.contains("until Developer options themselves are switched off"));
+        assertTrue(HostedLimitText.switchResetNote(), HostedLimitText.switchResetNote().contains("until Developer options themselves are switched off"));
         assertTrue(f, f.contains("can only be read through adb"));
         assertTrue(f, f.endsWith("this app is not paired with Wireless debugging, so the limit does not count as lifted."));
         // Android 12 to 13 have no switch: the words speak of the setting
@@ -637,7 +637,7 @@ public class HostedPhantomTest {
         body = HostedLimitText.confirmBody(before);
         assertTrue(body, body.contains("now 64, becomes 2147483647"));
         assertTrue(body, body.contains("settings_enable_monitor_phantom_procs: now true, becomes false"));
-        assertEquals("Lift Android's child process limit?", HostedLimitText.CONFIRM_TITLE);
+        assertEquals("Lift Android's child process limit?", HostedLimitText.confirmTitle());
     }
 
     @Test

@@ -1444,4 +1444,95 @@
     <string name="hosted_setup_idle_info_generic">From Apple, about an hour. Keep the phone on its charger.</string>
     <!-- %1$s: running system name -->
     <string name="hosted_setup_system_is_on">%1$s is on: turn it off before the setup.</string>
+
+    <!-- Child process limit screen, warnings and Wireless debugging reachability (HostedLimitText, HostedAdbReach). -->
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_why_ios27">%1$s runs as %2$s small processes of this app, one for each of its own tasks. Android 12 and later end an app\'s child processes past a limit of %3$d, so %1$s would be cut off soon after it starts. That is why the app starts %1$s only once it sees the limit lifted: measured on a phone with the limit on, leaving the app a minute after Start ended 108 of its 140 processes at once.</string>
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_why_other">%1$s runs as %2$s small processes of this app, one for each of its own tasks. Android 12 and later end an app\'s child processes past a limit of %3$d, so %1$s would be cut off soon after it starts. That is why the app starts %1$s only once it sees the limit lifted: measured with iOS 27 on a phone with the limit on, leaving the app a minute after Start ended 108 of its 140 processes at once.</string>
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_warning_ios27">%1$s runs as %2$s small processes of this app, one for each of its own tasks. Android 12 and later end an app\'s child processes past a limit of %3$d. With that limit on, Android can end %1$s at once, the way a power cut would, when this app leaves the screen or comes back to it. Measured on a phone with the limit on: leaving the app a minute after Start ended 108 of iOS 27\'s 140 processes at once, and a run that stayed on the screen until Android\'s next look at the app\'s processes (about every five minutes) was not ended when the app was left after that.</string>
+    <!-- %1$s: system name; %2$s: task process count phrase; %3$d: Android default child process limit -->
+    <string name="hosted_limit_warning_other">%1$s runs as %2$s small processes of this app, one for each of its own tasks. Android 12 and later end an app\'s child processes past a limit of %3$d. With that limit on, Android can end %1$s at once, the way a power cut would, when this app leaves the screen or comes back to it. Measured with iOS 27 on a phone with the limit on: leaving the app a minute after Start ended 108 of its 140 processes at once, and a run that stayed on the screen until Android\'s next look at the app\'s processes (about every five minutes) was not ended when the app was left after that.</string>
+    <string name="hosted_limit_warning_head">If you start it anyway</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_start_anyway_button">Start %1$s anyway</string>
+    <!-- %1$s: system name; %2$s: system short name (iOS, macOS, etc.) -->
+    <string name="hosted_limit_warning_advice">• Keep %1$s on the screen for the first ten minutes after Start: %2$s is still starting its tasks during the first few, and Android\'s next look has to come after that. The small window may count as leaving.\n• After that the risk is smaller, not gone: it comes back when %2$s has started many new tasks (several apps opened) shortly before this app leaves the screen.\n• What %2$s had not saved when it happens is lost.</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_panel_warning_in_force">Android\'s limit on child processes is on, which would cut %1$s off. Start shows how to lift it.</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_panel_warning_assumed">Android\'s limit on child processes has to be lifted before %1$s starts, and the app does not see it lifted. Start shows how.</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_panel_warning_cannot_lift">Android\'s limit on child processes cannot be lifted on this phone (its administrator blocks Developer options), so Android may end %1$s when the app leaves the screen. Start shows what to expect.</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_refusal_in_force">Android\'s limit on child processes is on: %1$s would be cut off. Lift it first (Start on the home screen shows how).</string>
+    <string name="hosted_limit_refusal_assumed">Android\'s limit on child processes has to be lifted first, and the app does not see it lifted. Start on the home screen shows how.</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_limit_refusal_cannot_lift">Android\'s limit on child processes cannot be lifted here (this phone\'s administrator blocks Developer options), so %1$s starts only from its warning: Start on the home screen shows it.</string>
+    <string name="hosted_limit_headline_in_force">Android\'s child process limit is on</string>
+    <string name="hosted_limit_headline_assumed">Android\'s child process limit has to be lifted</string>
+    <string name="hosted_limit_headline_cannot_lift">Android\'s child process limit cannot be lifted here</string>
+    <string name="hosted_limit_headline_lifted">Android\'s child process limit is lifted</string>
+    <!-- %1$s: Android setting name; %2$s: setting value -->
+    <string name="hosted_limit_flag_setting_decides">the setting %1$s is %2$s, which Android reads before the switch in Developer options</string>
+    <!-- %1$s: switch state phrase -->
+    <string name="hosted_limit_flag_dev_switch">\"Disable child process restrictions\" in Developer options is %1$s</string>
+    <string name="hosted_limit_flag_switch_not_on">not on, as far as the app can read</string>
+    <string name="hosted_limit_flag_switch_on">on</string>
+    <string name="hosted_limit_flag_switch_off">off</string>
+    <!-- %1$s: Android setting name; %2$s: setting value or not set -->
+    <string name="hosted_limit_flag_android12">the setting %1$s is %2$s (Android 12 ignores it)</string>
+    <!-- %1$s: Android setting name; %2$s: setting value or not set -->
+    <string name="hosted_limit_flag_setting">the setting %1$s is %2$s</string>
+    <string name="hosted_limit_not_set">not set</string>
+    <!-- %1$d: current child process limit; %2$s: monitor flag phrase -->
+    <string name="hosted_limit_finding_in_force">Read through Wireless debugging: the limit is %1$d child processes, and %2$s.</string>
+    <!-- %1$d: default child process limit; %2$s: monitor flag phrase -->
+    <string name="hosted_limit_finding_in_force_default">Read through Wireless debugging: the limit is %1$d child processes (Android\'s own, nothing sets another), and %2$s.</string>
+    <!-- %1$s: monitor flag phrase; %2$s: Wireless debugging pairing status phrase -->
+    <string name="hosted_limit_finding_assumed">The app does not see the limit lifted: %1$s. The limit\'s number can only be read through adb, and %2$s, so the limit does not count as lifted.</string>
+    <string name="hosted_limit_finding_cannot_lift">Developer options are blocked on this phone by its administrator (a work profile or a device policy), so neither the switch nor Wireless debugging can lift the limit.</string>
+    <!-- %1$d: lifted child process limit; %2$s: system name -->
+    <string name="hosted_limit_finding_lifted">Read through Wireless debugging: the limit is %1$d, enough for %2$s.</string>
+    <!-- %1$s: monitor flag phrase -->
+    <string name="hosted_limit_finding_monitor_off">Read: %1$s, so Android does not end child processes.</string>
+    <string name="hosted_limit_finding_no_limit">This Android has no such limit.</string>
+    <string name="hosted_limit_switch_unseen_note">If the switch is on and this screen still does not see it, this phone does not let apps read that switch. Pair Wireless debugging below and the app reads it through that.</string>
+    <string name="hosted_limit_switch_reset_note">It stays on until Developer options themselves are switched off: Android then switches it back, and this screen returns.</string>
+    <string name="hosted_limit_step_1">Tap Open Developer options below.</string>
+    <string name="hosted_limit_step_2">Find \"Disable child process restrictions\" (in the Apps part of the list, or search for \"child process\") and switch it on.</string>
+    <string name="hosted_limit_step_3">Come back here and tap Check again.</string>
+    <!-- %1$s: device_config namespace; %2$s: device_config key; %3$d: lifted limit value -->
+    <string name="hosted_limit_no_switch_android12">Android 12 has no switch for this in Settings, and only the limit\'s number counts there, which an app can read only through adb. Use the Wireless debugging way below: the app sets the number and reads it back. A computer\'s adb can set it as well (adb shell device_config put %1$s %2$s %3$d), but the app still needs the pairing below to see it.</string>
+    <!-- %1$s: Android version label (12L or 13); %2$s: global setting name -->
+    <string name="hosted_limit_no_switch_other">Android %1$s has no switch for this in Settings. Use the Wireless debugging way below, or from a computer with adb: adb shell settings put global %2$s false (then Check again).</string>
+    <string name="hosted_limit_lift_button_paired">Lift it for me…</string>
+    <string name="hosted_limit_lift_button_unpaired">Pair Wireless debugging to lift it for me</string>
+    <string name="hosted_limit_pairing_not_paired">this app is not paired with Wireless debugging</string>
+    <!-- %1$s: why Wireless debugging cannot be reached -->
+    <string name="hosted_limit_pairing_unreachable">this app is paired with Wireless debugging but cannot reach it now (%1$s)</string>
+    <string name="hosted_limit_pairing_unread">this app is paired with Wireless debugging but has not read through it yet (tap Check again)</string>
+    <string name="hosted_limit_lift_offer_unpaired">The app can set it itself through Wireless debugging, once you have paired it (Android 11 and later; Developer options > Wireless debugging > Pair device with pairing code). It asks you before it changes anything.</string>
+    <!-- %1$s: pairing status sentence with unreachable reason -->
+    <string name="hosted_limit_lift_offer_unreachable">%1$s. Fix that (Wi-Fi on, Wireless debugging on in Developer options) and tap Check again. It asks you before it changes anything.</string>
+    <string name="hosted_limit_lift_offer_paired">The app is paired with Wireless debugging. It asks you before it changes anything.</string>
+    <string name="hosted_limit_confirm_title">Lift Android\'s child process limit?</string>
+    <string name="hosted_limit_confirm_earlier_prefix">The app changed these settings earlier and has not undone it (or that change stopped half way). Undo still goes back to the values from before the first change.\n\n</string>
+    <!-- %1$d: Android default child process limit -->
+    <string name="hosted_limit_confirm_max_not_set">not set (Android\'s own %1$d)</string>
+    <!-- %1$s: optional earlier-change paragraph; %2$s: namespace; %3$s: key; %4$s: current limit value; %5$d: new limit value; %6$s: global setting name; %7$s: current global setting value -->
+    <string name="hosted_limit_confirm_body">%1$sThe app will change two settings of the whole phone through its Wireless debugging pairing (adb\'s shell on this phone):\n\n• device_config %2$s %3$s: now %4$s, becomes %5$d\n• global setting %6$s: now %7$s, becomes false\n\nThat has the same effect as Developer options > \"Disable child process restrictions\" on Android 14 and later: Android stops ending the child processes of every app, not only this one\'s.\n\nTo undo it: tap Undo on this screen (the app puts both back to what they are now). Android can also reset the first one by itself; this screen comes back then.</string>
+    <!-- %1$s: error detail -->
+    <string name="hosted_limit_result_error">It did not work: %1$s</string>
+    <string name="hosted_limit_result_lifted">Done: Android no longer ends this app\'s child processes. Undo puts both settings back.</string>
+    <string name="hosted_limit_result_still_on">The settings were written, but a read afterwards still shows the limit on. Check again in a moment, or use Developer options.</string>
+    <string name="hosted_limit_undo_done">Both settings are back to what they were before the app changed them.</string>
+    <string name="hosted_limit_undo_offer">The app changed these settings earlier. Undo puts them back to what they were.</string>
+    <string name="hosted_adb_needs_android_11">Wireless debugging needs Android 11 or later</string>
+    <string name="hosted_adb_not_paired">the app is not paired with Wireless debugging</string>
+    <string name="hosted_adb_key_refused">the phone no longer accepts the app\'s key, so it has to be paired again</string>
+    <string name="hosted_adb_no_wifi">the phone is not connected to Wi-Fi, which Wireless debugging needs</string>
+    <string name="hosted_adb_switched_off">Wireless debugging is switched off in Developer options</string>
+    <string name="hosted_adb_no_answer">adb did not answer</string>
 </resources>

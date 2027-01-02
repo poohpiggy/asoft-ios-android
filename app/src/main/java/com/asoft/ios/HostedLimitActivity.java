@@ -129,7 +129,7 @@ public class HostedLimitActivity extends Activity {
             // Developer options and adb are blocked by the administrator: no steps, no lift button. What Android does to the system
             // under the limit, what to do about it, and the start from here (asked again at every start: nothing is kept)
             text(HostedLimitText.warning(sys), 14.5f, Ui.TEXT, 16);
-            text(HostedLimitText.WARNING_HEAD, 17, Ui.TEXT, 22).setTypeface(Ui.MEDIUM);
+            text(HostedLimitText.warningHead(), 17, Ui.TEXT, 22).setTypeface(Ui.MEDIUM);
             text(HostedLimitText.warningAdvice(sys), 14, Ui.DIM, 6);
             add(Ui.capsule(this, HostedLimitText.startAnyway(sys), false, v -> startAfterWarning()), 14);
         } else if (blocks) {
@@ -174,7 +174,7 @@ public class HostedLimitActivity extends Activity {
         }
         text(b.toString(), 14, Ui.DIM, 6);
         add(Ui.capsule(this, getString(R.string.settings_wadb_open_developer_options_button), false, v -> openDeveloperOptions()), 12);
-        text(HostedLimitText.SWITCH_RESET_NOTE, 12.5f, Ui.FAINT, 8);
+        text(HostedLimitText.switchResetNote(), 12.5f, Ui.FAINT, 8);
         if (state == HostedPhantom.State.ASSUMED_ON) {
             text(HostedLimitText.switchUnseenNote(), 12.5f, Ui.FAINT, 8);
         }
@@ -282,7 +282,7 @@ public class HostedLimitActivity extends Activity {
     private void confirmLift(HostedPhantom.AdbRead before) {
         dismissDialog();
         dialog = new Ask(this)
-                .setTitle(HostedLimitText.CONFIRM_TITLE)
+                .setTitle(HostedLimitText.confirmTitle())
                 .setMessage(HostedLimitText.confirmBody(before, HostedPhantomAccess.appliedByApp(this)))
                 .setPositiveButton(R.string.hosted_limit_lift_confirm_button, (d, w) -> doLift(before))
                 .setNegativeButton(R.string.common_cancel, null)

@@ -50,19 +50,19 @@ final class HostedAdbReach {
     /** Why adb cannot be asked now, as a phrase for the screen (no full stop); null when a try has a chance. */
     static String cannot(Facts f) {
         if (!f.supported) {
-            return "Wireless debugging needs Android 11 or later";
+            return Texts.get(R.string.hosted_adb_needs_android_11);
         }
         if (!f.paired) {
-            return "the app is not paired with Wireless debugging";
+            return Texts.get(R.string.hosted_adb_not_paired);
         }
         if (f.refused) {
-            return "the phone no longer accepts the app's key, so it has to be paired again";
+            return Texts.get(R.string.hosted_adb_key_refused);
         }
         if (f.wifi == 0) {
-            return "the phone is not connected to Wi-Fi, which Wireless debugging needs";
+            return Texts.get(R.string.hosted_adb_no_wifi);
         }
         if (f.wirelessDebugging == 0) {
-            return "Wireless debugging is switched off in Developer options";
+            return Texts.get(R.string.hosted_adb_switched_off);
         }
         return null;
     }
@@ -79,7 +79,7 @@ final class HostedAdbReach {
             t = t.substring(0, t.length() - 1).trim();
         }
         if (t.isEmpty()) {
-            return "adb did not answer";
+            return Texts.get(R.string.hosted_adb_no_answer);
         }
         return t.length() > 140 ? t.substring(0, 140).trim() + "…" : t;
     }
