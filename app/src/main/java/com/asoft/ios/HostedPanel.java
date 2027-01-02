@@ -431,7 +431,7 @@ final class HostedPanel implements HomeSystem {
             // the page's state: the first that applies
             if (needsSet) {
                 kind = SystemLine.Kind.NOT_THERE;
-                line = HostedCard.GET_HINT;
+                line = HostedCard.getHint();
             } else if (needsUpdate) {
                 kind = SystemLine.Kind.UPDATE;
             } else if (!ready) {
@@ -967,7 +967,7 @@ final class HostedPanel implements HomeSystem {
         }
         // the crash of its own (the old "Report this crash" line), while it stands
         if (crash != null) {
-            rows.add(Row.of(HostedHomeState.REPORT_CRASH, "", () -> CrashReport.show(activity, crash)));
+            rows.add(Row.of(HostedHomeState.reportCrash(), "", () -> CrashReport.show(activity, crash)));
         }
         if (menuShown) {
             rows.add(Row.of(StartChoice.switchLabel(kept), HostedCard.modeWord(kept), () -> switchMode(kept)));
@@ -1047,11 +1047,11 @@ final class HostedPanel implements HomeSystem {
         final HostedSystem sys = HostedSystem.IOS27;
         boolean on = HostedPrefs.hz60(activity, sys);
         new Ask(activity)
-                .setTitle(HostedPrefs.FRAME_RATE_TITLE + ": " + HostedPrefs.frameRateLabel(on))
+                .setTitle(activity.getString(R.string.hosted_setting_title_value, HostedPrefs.frameRateTitle(), HostedPrefs.frameRateLabel(on)))
                 .setMessage(HostedPrefs.frameRateExplain(sys))
                 .setPositiveButton(activity.getString(on ? R.string.hosted_panel_use_panel_rate_button : R.string.duo_frame_rate_use_60_button), (d, w) -> {
                     HostedPrefs.setHz60(activity, sys, !on);
-                    Toast.makeText(activity, HostedPacing.chosen(HostedPrefs.FRAME_RATE_TITLE, HostedPrefs.frameRateLabel(!on),
+                    Toast.makeText(activity, HostedPacing.chosen(HostedPrefs.frameRateTitle(), HostedPrefs.frameRateLabel(!on),
                             HostedService.running()), Toast.LENGTH_LONG).show();
                     changed();
                 })
@@ -1063,11 +1063,11 @@ final class HostedPanel implements HomeSystem {
     private void choosePacing() {
         String[] labels = HostedPacing.pacingChoices();
         new Ask(activity)
-                .setTitle(HostedPacing.PACING_TITLE)
+                .setTitle(HostedPacing.pacingTitle())
                 .setSingleChoiceItems(labels, HostedPrefs.pacing(activity), (d, which) -> {
                     HostedPrefs.setPacing(activity, HostedPacing.MODES[which]);
                     d.dismiss();
-                    Toast.makeText(activity, HostedPacing.chosen(HostedPacing.PACING_TITLE, HostedPacing.pacingLabel(HostedPacing.MODES[which]),
+                    Toast.makeText(activity, HostedPacing.chosen(HostedPacing.pacingTitle(), HostedPacing.pacingLabel(HostedPacing.MODES[which]),
                             HostedService.running()), Toast.LENGTH_LONG).show();
                 })
                 .setNegativeButton(activity.getString(R.string.common_cancel), null)
@@ -1078,11 +1078,11 @@ final class HostedPanel implements HomeSystem {
     private void chooseLock() {
         boolean on = HostedPrefs.vsyncLock(activity);
         new Ask(activity)
-                .setTitle(HostedPacing.LOCK_TITLE + ": " + HostedPacing.lockLabel(on))
-                .setMessage(HostedPacing.LOCK_EXPLAIN)
+                .setTitle(activity.getString(R.string.hosted_setting_title_value, HostedPacing.lockTitle(), HostedPacing.lockLabel(on)))
+                .setMessage(HostedPacing.lockExplain())
                 .setPositiveButton(activity.getString(on ? R.string.common_turn_off : R.string.common_turn_on), (d, w) -> {
                     HostedPrefs.setVsyncLock(activity, !on);
-                    Toast.makeText(activity, HostedPacing.chosen(HostedPacing.LOCK_TITLE, HostedPacing.lockLabel(!on),
+                    Toast.makeText(activity, HostedPacing.chosen(HostedPacing.lockTitle(), HostedPacing.lockLabel(!on),
                             HostedService.running()), Toast.LENGTH_LONG).show();
                 })
                 .setNegativeButton(activity.getString(R.string.common_cancel), null)

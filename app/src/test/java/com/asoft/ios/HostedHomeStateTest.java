@@ -228,14 +228,14 @@ public class HostedHomeStateTest {
         f.starting = true;
         State s = HostedHomeState.decide(f);
         assertEquals(SystemLine.Kind.STARTING, s.kind);
-        assertEquals(HostedHomeState.BOOTING_LINE, s.line);
+        assertEquals(HostedHomeState.bootingLine(HostedSystem.MACOS), s.line);
         assertTrue(s.turnOff);
         assertTrue(s.full.contains("log"));
         f.starting = false;
         f.stopping = true;
         s = HostedHomeState.decide(f);
         assertEquals(SystemLine.Kind.STOPPING, s.kind);
-        assertEquals(HostedHomeState.STOPPING_LINE, s.line);
+        assertEquals(HostedHomeState.stoppingLine(HostedSystem.MACOS), s.line);
         assertFalse(s.turnOff);
     }
 
@@ -302,6 +302,6 @@ public class HostedHomeStateTest {
 
     @Test
     public void theReportRowIsIos27sWord() {
-        assertEquals("Report this crash", HostedHomeState.REPORT_CRASH);
+        assertEquals("Report this crash", HostedHomeState.reportCrash());
     }
 }

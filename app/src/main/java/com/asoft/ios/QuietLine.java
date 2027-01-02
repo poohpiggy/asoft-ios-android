@@ -14,16 +14,21 @@ final class QuietLine {
     /** The kinds, most important first (a larger rank wins). */
     static final int RANK_CRITICAL_UPDATE = 6, RANK_RECORD = 5, RANK_IMPORTANT_UPDATE = 4, RANK_POWER = 3, RANK_CPU = 2, RANK_UPDATE = 1, RANK_OLD_INSTALL = 3;
 
-    /** One thing that wants a word: its rank, its text (the first word is coloured with @color), and a key for the caller. */
+    /** One thing that wants a word: its rank, its text (the first word is coloured with @color), its shorter overflow menu row text, and a key for the caller. */
     static final class Item {
         final int rank;
-        final String key, text;
+        final String key, text, menuText;
         final int color;
 
         Item(int rank, String key, String text, int color) {
+            this(rank, key, text, text, color);
+        }
+
+        Item(int rank, String key, String text, String menuText, int color) {
             this.rank = rank;
             this.key = key;
             this.text = text;
+            this.menuText = menuText == null || menuText.isEmpty() ? text : menuText;
             this.color = color;
         }
     }

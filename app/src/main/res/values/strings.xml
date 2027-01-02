@@ -1261,4 +1261,113 @@
     <string name="small_window_setup_paused_status">paused</string>
     <string name="small_window_setup_held_status">waits: heat or battery</string>
     <string name="small_window_setup_working_status">working</string>
+
+    <!-- Home overflow quiet-line rows (MainActivity, QuietLine). Replaces the English ". Tap" truncation. -->
+    <!-- %1$s: new app version tag -->
+    <string name="home_update_menu_row">Update · %1$s is out</string>
+    <string name="home_power_saver_menu_row">Slower · power saving is on</string>
+    <!-- %1$s: capped CPU clock, such as 1.56 GHz -->
+    <string name="home_power_saver_cap_menu_row">Slower · power saving is on (CPU at %1$s)</string>
+    <!-- %1$s: capped CPU clock, such as 1.56 GHz -->
+    <string name="home_power_cpu_cap_menu_row">Slower · the CPU is held at %1$s right now (heat, or a battery or performance setting)</string>
+
+    <!-- Home card hints, chip line and start mode words (HostedCard). -->
+    <string name="hosted_card_get_hint">from Apple · about an hour</string>
+    <string name="hosted_card_get_hint_from">from Apple</string>
+    <string name="hosted_card_chip_generic">on this phone\'s own chip</string>
+    <!-- %1$s: phone SoC marketing name, such as Snapdragon 8 Elite -->
+    <string name="hosted_card_chip_named">on this phone\'s %1$s</string>
+    <string name="hosted_card_cpu_draw_status">drawn by the CPU only, slow</string>
+    <string name="hosted_card_mode_with_root">With root</string>
+    <string name="hosted_card_mode_without_root">Without root</string>
+
+    <!-- Hosted home state lines and Details paragraphs (HostedHomeState, HostedGuestFacts). Reuses
+         hosted_panel_no_engine_error, hosted_panel_data_size_status, hosted_panel_stopping_detail_body and
+         hosted_panel_did_not_run_status. -->
+    <string name="hosted_home_report_crash_row">Report this crash</string>
+    <string name="hosted_home_first_picture_watch">the clock face</string>
+    <string name="hosted_home_first_picture_vision">the home view</string>
+    <string name="hosted_home_first_picture_lock">the lock screen</string>
+    <string name="hosted_home_first_picture_desktop">the desktop</string>
+    <string name="hosted_home_booting_mac_status">The desktop comes when the boot is done.</string>
+    <!-- %1$s: what first appears (the clock face, the home view, the lock screen, or the desktop) -->
+    <string name="hosted_home_booting_guest_status">The first picture comes when %1$s is up.</string>
+    <string name="hosted_home_stopping_watch_status">Saving the watch\'s data.</string>
+    <!-- %1$s: system name (such as macOS or iOS 16) -->
+    <string name="hosted_home_stopping_system_status">Saving %1$s\'s data.</string>
+    <!-- %1$s: system name; %2$s: what first appears (such as the desktop or the lock screen) -->
+    <string name="hosted_home_starting_detail_body">%1$s is booting; its first picture comes when %2$s is up. The log in Details shows how far the boot has got.</string>
+    <!-- %1$d: guest RAM in GB -->
+    <string name="hosted_home_ready_guest_body">RAM %1$d GB. It runs in the app, next to Android.</string>
+    <!-- %1$d: guest RAM in GB; %2$s: system name (macOS) -->
+    <string name="hosted_home_ready_mac_body">RAM %1$d GB. Start asks: with root (%2$s takes the phone over: Android stops while it runs and comes back after it) or without (it runs in the app, next to Android).</string>
+    <string name="hosted_guest_ios7_summary">iOS 7.1.2 as an iPhone 5s. No phone calls and no App Store.</string>
+
+    <!-- Details setting rows and dialogs (HostedBar, HostedPrefs, HostedPacing). Reuses settings_toggle_on,
+         settings_toggle_off, hosted_bar_slim_thin_label, hosted_bar_slim_round_label, hosted_bar_slim_title,
+         rooted_frame_rate_row and duo_frame_rate_60_label. -->
+    <!-- %1$s: setting title; %2$s: current setting value -->
+    <string name="hosted_setting_title_value">%1$s: %2$s</string>
+    <!-- %1$s: setting title; %2$s: current setting value -->
+    <string name="hosted_setting_menu_item">%1$s: %2$s…</string>
+    <string name="hosted_prefs_phone_frame_space_grey">Space grey</string>
+    <string name="hosted_prefs_phone_frame_silver">Silver</string>
+    <string name="hosted_prefs_phone_frame_gold">Gold</string>
+    <string name="hosted_prefs_frame_rate_quick_panel">Panel\'s rate</string>
+    <string name="hosted_prefs_frame_rate_panel_label">the panel\'s</string>
+    <!-- %1$s: system name (macOS) -->
+    <string name="hosted_prefs_frame_rate_explain_mac">%1$s draws at most 60 frames a second by default. The panel\'s rate can make the phone much hotter and use much more battery.</string>
+    <!-- %1$s: system name (such as iOS 27 or iPhone Duo) -->
+    <string name="hosted_prefs_frame_rate_explain_other">%1$s draws at most 60 frames a second by default. The panel\'s rate is smoother on a 120 Hz screen, and the phone runs warmer and uses more battery.</string>
+    <string name="hosted_prefs_fast_memory_title">Fast memory</string>
+    <!-- %1$s: system name (such as macOS) -->
+    <string name="hosted_prefs_fast_memory_explain_pages">%1$s uses larger memory pages, so it starts sooner. Turn it off if %1$s does badly on this phone.</string>
+    <!-- %1$s: system name (such as iOS 27) -->
+    <string name="hosted_prefs_fast_memory_explain_pages_and_image">%1$s uses larger memory pages and reads Apple\'s system files straight from their image, so it starts sooner. Turn it off if %1$s does badly on this phone.</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_prefs_fast_memory_line">%1$s starts sooner. Turn off if it does badly on this phone</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_prefs_other_screen_hint">%1$s was started for another screen size. Turn it off and start it again to fill this one.</string>
+    <string name="hosted_pacing_title">Frame pacing</string>
+    <string name="hosted_pacing_lock_title">Lock to the panel\'s refresh</string>
+    <string name="hosted_pacing_choice_off">Off: frames as iOS makes them</string>
+    <string name="hosted_pacing_choice_1">1: hold a frame that came right after the one before (less delay)</string>
+    <string name="hosted_pacing_choice_2">2: hold every frame that would share a refresh (more frames shown)</string>
+    <string name="hosted_pacing_lock_explain">Puts iOS\'s display tick on the panel\'s own refresh, so that a frame is made for the refresh it will be shown in. It needs a kernel that knows it; with another kernel it changes nothing. Used from the next start on.</string>
+    <!-- %1$s: setting title; %2$s: chosen value -->
+    <string name="hosted_pacing_chosen_now">%1$s: %2$s.</string>
+    <!-- %1$s: setting title; %2$s: chosen value -->
+    <string name="hosted_pacing_chosen_next_start">%1$s: %2$s from its next start.</string>
+
+    <!-- Remove macOS from this phone dialog and toasts (HostedMacRemove). Reuses vision_vr_keep_button. -->
+    <string name="hosted_mac_remove_menu_item">Remove macOS from this phone…</string>
+    <string name="hosted_mac_remove_title">Remove macOS from this phone?</string>
+    <string name="hosted_mac_remove_confirm_button">Remove all</string>
+    <!-- %1$s: total size removed; %2$s: Mac user data size; %3$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_with_data_sized_message">Everything of macOS on this phone goes (%1$s): the image set, and the Mac itself with its account, files and settings (%2$s of data). This cannot be undone. Set up makes a new Mac from Apple\'s servers (about %3$d GB to download).</string>
+    <!-- %1$s: Mac user data size; %2$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_with_data_message">Everything of macOS on this phone goes: the image set, and the Mac itself with its account, files and settings (%1$s of data). This cannot be undone. Set up makes a new Mac from Apple\'s servers (about %2$d GB to download).</string>
+    <!-- %1$s: total size removed; %2$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_no_data_sized_message">Everything of macOS on this phone goes (%1$s): the image set and what a setup left. There is no Mac data on it. Set up makes the set again from Apple\'s servers (about %2$d GB to download).</string>
+    <!-- %1$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_no_data_message">Everything of macOS on this phone goes: the image set and what a setup left. There is no Mac data on it. Set up makes the set again from Apple\'s servers (about %1$d GB to download).</string>
+    <!-- %1$s: freed storage size -->
+    <string name="hosted_mac_remove_done_freed_toast">macOS was removed from this phone (%1$s freed).</string>
+    <string name="hosted_mac_remove_done_toast">macOS was removed from this phone.</string>
+    <!-- %1$d: number of files that could not be deleted -->
+    <plurals name="hosted_mac_remove_leftover_toast">
+        <item quantity="one">Not everything could be removed: %1$d file is still in macOS\'s folder.</item>
+        <item quantity="other">Not everything could be removed: %1$d files are still in macOS\'s folder.</item>
+    </plurals>
+
+    <!-- Pre-start confirmation and one-at-a-time rule (StartMemory, HostedRules). Reuses rooted_start_title. -->
+    <string name="start_memory_low_body">Memory is low, so Android may close this app.</string>
+    <string name="start_memory_pair_body">Memory is low, so Android may close this app. Pairing with Wireless debugging is recommended: it lets this app free memory.</string>
+    <string name="start_memory_turned_on_body">Free memory for iOS is on. Settings turns it off.</string>
+    <!-- %1$s: system name -->
+    <string name="start_memory_sentence_rooted">%1$s takes the phone over: Android stops while it runs and comes back after it.</string>
+    <!-- %1$s: system name -->
+    <string name="start_memory_sentence_rootless">%1$s runs in this app, next to Android.</string>
+    <string name="hosted_rules_only_one_system">Only one system at a time</string>
+    <string name="hosted_rules_only_one_ios">Only one iOS at a time</string>
 </resources>

@@ -41,24 +41,25 @@ final class StartMemory {
     static String line(Hint h) {
         switch (h) {
             case TURN_ON:
-                return "Memory is low, so Android may close this app.";
+                return Texts.get(R.string.start_memory_low_body);
             case PAIR:
-                return "Memory is low, so Android may close this app. Pairing with Wireless debugging is recommended: it lets this app free memory.";
+                return Texts.get(R.string.start_memory_pair_body);
             default:
                 return "";
         }
     }
 
     /** What the line says after its button was used. */
-    static final String TURNED_ON = "Free memory for iOS is on. Settings turns it off.";
+    static String turnedOn() {
+        return Texts.get(R.string.start_memory_turned_on_body);
+    }
 
     static String title(HostedSystem s) {
-        return "Start " + s.name + "?";
+        return Texts.get(R.string.rooted_start_title, s.name);
     }
 
     /** The one plain sentence under the title: where the system runs (the words the home page's Details already use). */
     static String sentence(HostedSystem s, boolean rooted) {
-        return rooted ? s.name + " takes the phone over: Android stops while it runs and comes back after it."
-                : s.name + " runs in this app, next to Android.";
+        return Texts.get(rooted ? R.string.start_memory_sentence_rooted : R.string.start_memory_sentence_rootless, s.name);
     }
 }

@@ -15,11 +15,11 @@ final class HostedFastMemory {
     private static void ask(Activity activity, HostedSystem s, Runnable changed) {
         boolean on = HostedPrefs.fastMemory(activity, s);
         new Ask(activity)
-                .setTitle(HostedPrefs.FAST_MEMORY_TITLE + ": " + HostedPrefs.fastMemoryLabel(on))
+                .setTitle(activity.getString(R.string.hosted_setting_title_value, HostedPrefs.fastMemoryTitle(), HostedPrefs.fastMemoryLabel(on)))
                 .setMessage(HostedPrefs.fastMemoryExplain(s))
                 .setPositiveButton(activity.getString(on ? R.string.common_turn_off : R.string.common_turn_on), (d, w) -> {
                     HostedPrefs.setFastMemory(activity, s, !on);
-                    Toast.makeText(activity, HostedPacing.chosen(HostedPrefs.FAST_MEMORY_TITLE, HostedPrefs.fastMemoryLabel(!on),
+                    Toast.makeText(activity, HostedPacing.chosen(HostedPrefs.fastMemoryTitle(), HostedPrefs.fastMemoryLabel(!on),
                             HostedService.running(s)), Toast.LENGTH_LONG).show();
                     changed.run();
                 })

@@ -997,7 +997,7 @@ public class RootedActivity extends Activity {
         toggleRow(list, getString(R.string.rooted_ram_lock_row), getString(R.string.rooted_ram_lock_sub, os), sessionOpen,
                 () -> getString(prefs.ramLock(sys) ? R.string.settings_toggle_on : R.string.settings_toggle_off),
                 () -> prefs.setRamLock(sys, !prefs.ramLock(sys)));
-        toggleRow(list, HostedPrefs.FAST_MEMORY_TITLE, HostedPrefs.fastMemoryLine(sys), sessionOpen,
+        toggleRow(list, HostedPrefs.fastMemoryTitle(), HostedPrefs.fastMemoryLine(sys), sessionOpen,
                 () -> HostedPrefs.fastMemoryLabel(prefs.fastMemory(sys)), () -> prefs.setFastMemory(sys, !prefs.fastMemory(sys)));
         // only a phone with a hinge has a second panel to choose
         if (getPackageManager().hasSystemFeature("android.hardware.sensor.hinge_angle")) {

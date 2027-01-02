@@ -202,27 +202,23 @@ final class HostedBar {
     }
 
     static String slimLabel(boolean slim) {
-        return slim ? "Thin line" : "Round button";
+        return Texts.get(slim ? R.string.hosted_bar_slim_thin_label : R.string.hosted_bar_slim_round_label);
     }
 
     /** The settings' row. */
     static String slimMenu(boolean slim) {
-        return "Side bar when closed: " + slimLabel(slim) + "\u2026";
-    }
-
-    private static String slimLabel(Context c, boolean slim) {
-        return c.getString(slim ? R.string.hosted_bar_slim_thin_label : R.string.hosted_bar_slim_round_label);
+        return Texts.get(R.string.hosted_bar_slim_title, slimLabel(slim)) + "\u2026";
     }
 
     /** The settings' question; @changed runs after a choice. */
     static void askSlim(Activity a, Runnable changed) {
         boolean on = slim(a);
         new Ask(a)
-                .setTitle(a.getString(R.string.hosted_bar_slim_title, slimLabel(a, on)))
+                .setTitle(a.getString(R.string.hosted_bar_slim_title, slimLabel(on)))
                 .setMessage(R.string.hosted_bar_slim_message)
                 .setPositiveButton(on ? R.string.hosted_bar_slim_use_round_button : R.string.hosted_bar_slim_use_thin_button, (d, w) -> {
                     setSlim(a, !on);
-                    Toast.makeText(a, a.getString(R.string.hosted_bar_slim_title, slimLabel(a, !on)), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, a.getString(R.string.hosted_bar_slim_title, slimLabel(!on)), Toast.LENGTH_SHORT).show();
                     if (changed != null) {
                         changed.run();
                     }

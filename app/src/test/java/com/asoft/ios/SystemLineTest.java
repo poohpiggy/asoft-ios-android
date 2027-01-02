@@ -26,7 +26,7 @@ public class SystemLineTest {
 
     @Test
     public void notThereDimsTheLineAndOffersGet() {
-        SystemLine l = of(SystemLine.Kind.NOT_THERE, HostedCard.GET_HINT, "Set up", 0, true, false);
+        SystemLine l = of(SystemLine.Kind.NOT_THERE, HostedCard.getHint(), "Set up", 0, true, false);
         assertEquals("Not on this phone yet", l.text());
         assertEquals(SystemLine.Tone.PLAIN, l.tone);
         assertEquals("Get iOS 27", l.button);

@@ -1181,4 +1181,108 @@
     <string name="small_window_setup_paused_status">已暂停</string>
     <string name="small_window_setup_held_status">暂停中：发热或电量</string>
     <string name="small_window_setup_working_status">进行中</string>
+
+    <!-- Home overflow quiet-line rows (MainActivity, QuietLine) -->
+    <!-- %1$s: new app version tag -->
+    <string name="home_update_menu_row">更新 · %1$s 已发布</string>
+    <string name="home_power_saver_menu_row">速度较慢 · 已开启省电模式</string>
+    <!-- %1$s: capped CPU clock, such as 1.56 GHz -->
+    <string name="home_power_saver_cap_menu_row">速度较慢 · 已开启省电模式（CPU 限制在 %1$s）</string>
+    <!-- %1$s: capped CPU clock, such as 1.56 GHz -->
+    <string name="home_power_cpu_cap_menu_row">速度较慢 · CPU 当前被限制在 %1$s（可能因发热、电池或性能设置）</string>
+
+    <!-- Home card hints, chip line and start mode words (HostedCard) -->
+    <string name="hosted_card_get_hint">来自 Apple · 约需 1 小时</string>
+    <string name="hosted_card_get_hint_from">来自 Apple</string>
+    <string name="hosted_card_chip_generic">运行于本机芯片</string>
+    <!-- %1$s: phone SoC marketing name, such as Snapdragon 8 Elite -->
+    <string name="hosted_card_chip_named">运行于本机的 %1$s</string>
+    <string name="hosted_card_cpu_draw_status">仅使用 CPU 绘制，速度较慢</string>
+    <string name="hosted_card_mode_with_root">使用 Root</string>
+    <string name="hosted_card_mode_without_root">不使用 Root</string>
+
+    <!-- Hosted home state lines and Details paragraphs (HostedHomeState, HostedGuestFacts) -->
+    <string name="hosted_home_report_crash_row">报告此崩溃</string>
+    <string name="hosted_home_first_picture_watch">表盘</string>
+    <string name="hosted_home_first_picture_vision">主视图</string>
+    <string name="hosted_home_first_picture_lock">锁屏界面</string>
+    <string name="hosted_home_first_picture_desktop">桌面</string>
+    <string name="hosted_home_booting_mac_status">引导完成后将进入桌面。</string>
+    <!-- %1$s: what first appears (the clock face, the home view, the lock screen, or the desktop) -->
+    <string name="hosted_home_booting_guest_status">%1$s就绪后将显示首个画面。</string>
+    <string name="hosted_home_stopping_watch_status">正在保存手表数据。</string>
+    <!-- %1$s: system name (such as macOS or iOS 16) -->
+    <string name="hosted_home_stopping_system_status">正在保存 %1$s 数据。</string>
+    <!-- %1$s: system name; %2$s: what first appears (such as the desktop or the lock screen) -->
+    <string name="hosted_home_starting_detail_body">%1$s 正在引导；%2$s就绪后将显示首个画面。可在详情的日志中查看引导进度。</string>
+    <!-- %1$d: guest RAM in GB -->
+    <string name="hosted_home_ready_guest_body">内存 %1$d GB。在应用内与 Android 并行运行。</string>
+    <!-- %1$d: guest RAM in GB; %2$s: system name (macOS) -->
+    <string name="hosted_home_ready_mac_body">内存 %1$d GB。启动时会询问运行方式：使用 Root（由 %2$s 接管手机：运行期间 Android 会停止，退出后恢复）或不使用 Root（在应用内与 Android 并行运行）。</string>
+    <string name="hosted_guest_ios7_summary">以 iPhone 5s 形态运行 iOS 7.1.2。不支持通话，无 App Store。</string>
+
+    <!-- Details setting rows and dialogs (HostedBar, HostedPrefs, HostedPacing) -->
+    <!-- %1$s: setting title; %2$s: current setting value -->
+    <string name="hosted_setting_title_value">%1$s：%2$s</string>
+    <!-- %1$s: setting title; %2$s: current setting value -->
+    <string name="hosted_setting_menu_item">%1$s：%2$s…</string>
+    <string name="hosted_prefs_phone_frame_space_grey">深空灰色</string>
+    <string name="hosted_prefs_phone_frame_silver">银色</string>
+    <string name="hosted_prefs_phone_frame_gold">金色</string>
+    <string name="hosted_prefs_frame_rate_quick_panel">跟随屏幕</string>
+    <string name="hosted_prefs_frame_rate_panel_label">跟随屏幕</string>
+    <!-- %1$s: system name (macOS) -->
+    <string name="hosted_prefs_frame_rate_explain_mac">%1$s 默认最高以每秒 60 帧绘制。跟随屏幕刷新率可能会让手机明显更烫并大幅增加耗电。</string>
+    <!-- %1$s: system name (such as iOS 27 or iPhone Duo) -->
+    <string name="hosted_prefs_frame_rate_explain_other">%1$s 默认最高以每秒 60 帧绘制。在 120 Hz 屏幕上跟随屏幕刷新率会更流畅，但手机会更热且更耗电。</string>
+    <string name="hosted_prefs_fast_memory_title">快速内存</string>
+    <!-- %1$s: system name (such as macOS) -->
+    <string name="hosted_prefs_fast_memory_explain_pages">%1$s 会使用更大的内存页以加快启动速度。如果 %1$s 在本机上运行异常，请将其关闭。</string>
+    <!-- %1$s: system name (such as iOS 27) -->
+    <string name="hosted_prefs_fast_memory_explain_pages_and_image">%1$s 会使用更大的内存页并直接从镜像读取 Apple 系统文件，以加快启动速度。如果 %1$s 在本机上运行异常，请将其关闭。</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_prefs_fast_memory_line">加快 %1$s 启动速度。如在本机上运行异常请关闭</string>
+    <!-- %1$s: system name -->
+    <string name="hosted_prefs_other_screen_hint">%1$s 启动时适配的是另一个屏幕尺寸。请先关闭再重新启动，以铺满当前屏幕。</string>
+    <string name="hosted_pacing_title">帧步调</string>
+    <string name="hosted_pacing_lock_title">锁定屏幕刷新率</string>
+    <string name="hosted_pacing_choice_off">关：按 iOS 原始出帧显示</string>
+    <string name="hosted_pacing_choice_1">1：仅暂缓紧随上一帧到达的新帧（延迟更低）</string>
+    <string name="hosted_pacing_choice_2">2：暂缓所有会落在同一刷新周期的帧（显示更多帧）</string>
+    <string name="hosted_pacing_lock_explain">将 iOS 的显示节拍对齐到手机屏幕的刷新周期，使每一帧都按其实际显示的刷新时机生成。需要支持此特性的内核；使用其他内核时不会生效。从下次启动开始生效。</string>
+    <!-- %1$s: setting title; %2$s: chosen value -->
+    <string name="hosted_pacing_chosen_now">%1$s：%2$s。</string>
+    <!-- %1$s: setting title; %2$s: chosen value -->
+    <string name="hosted_pacing_chosen_next_start">%1$s：%2$s（下次启动生效）。</string>
+
+    <!-- Remove macOS from this phone dialog and toasts (HostedMacRemove) -->
+    <string name="hosted_mac_remove_menu_item">从本机移除 macOS…</string>
+    <string name="hosted_mac_remove_title">从本机移除 macOS？</string>
+    <string name="hosted_mac_remove_confirm_button">全部移除</string>
+    <!-- %1$s: total size removed; %2$s: Mac user data size; %3$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_with_data_sized_message">本机上与 macOS 相关的一切都将被移除（%1$s）：包括镜像集，以及这台 Mac 本身的账户、文件和设置（数据占 %2$s）。此操作无法撤销。重新安装会从 Apple 服务器创建一台新的 Mac（约需下载 %3$d GB）。</string>
+    <!-- %1$s: Mac user data size; %2$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_with_data_message">本机上与 macOS 相关的一切都将被移除：包括镜像集，以及这台 Mac 本身的账户、文件和设置（数据占 %1$s）。此操作无法撤销。重新安装会从 Apple 服务器创建一台新的 Mac（约需下载 %2$d GB）。</string>
+    <!-- %1$s: total size removed; %2$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_no_data_sized_message">本机上与 macOS 相关的一切都将被移除（%1$s）：包括镜像集及安装残留文件。其中不包含 Mac 用户数据。重新安装会从 Apple 服务器再次生成镜像集（约需下载 %2$d GB）。</string>
+    <!-- %1$d: approximate macOS download size in GB -->
+    <string name="hosted_mac_remove_no_data_message">本机上与 macOS 相关的一切都将被移除：包括镜像集及安装残留文件。其中不包含 Mac 用户数据。重新安装会从 Apple 服务器再次生成镜像集（约需下载 %1$d GB）。</string>
+    <!-- %1$s: freed storage size -->
+    <string name="hosted_mac_remove_done_freed_toast">已从本机移除 macOS（已释放 %1$s）。</string>
+    <string name="hosted_mac_remove_done_toast">已从本机移除 macOS。</string>
+    <!-- %1$d: number of files that could not be deleted -->
+    <plurals name="hosted_mac_remove_leftover_toast">
+        <item quantity="other">未能完全移除：macOS 文件夹中仍有 %1$d 个文件。</item>
+    </plurals>
+
+    <!-- Pre-start confirmation and one-at-a-time rule (StartMemory, HostedRules) -->
+    <string name="start_memory_low_body">可用内存不足，Android 可能会关闭此应用。</string>
+    <string name="start_memory_pair_body">可用内存不足，Android 可能会关闭此应用。建议配对无线调试，以便此应用释放内存。</string>
+    <string name="start_memory_turned_on_body">“为 iOS 释放内存”已开启，可在设置中关闭。</string>
+    <!-- %1$s: system name -->
+    <string name="start_memory_sentence_rooted">由 %1$s 接管手机：运行期间 Android 会停止，退出后恢复。</string>
+    <!-- %1$s: system name -->
+    <string name="start_memory_sentence_rootless">%1$s 将在此应用内与 Android 并行运行。</string>
+    <string name="hosted_rules_only_one_system">一次只能运行一个系统</string>
+    <string name="hosted_rules_only_one_ios">一次只能运行一个 iOS</string>
 </resources>

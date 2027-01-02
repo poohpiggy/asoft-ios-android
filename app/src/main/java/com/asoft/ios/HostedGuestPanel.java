@@ -189,7 +189,7 @@ final class HostedGuestPanel implements HomeSystem {
             }
         }
         if (crash != null) {
-            rows.add(Row.of(HostedHomeState.REPORT_CRASH, "", () -> CrashReport.show(activity, crash)));
+            rows.add(Row.of(HostedHomeState.reportCrash(), "", () -> CrashReport.show(activity, crash)));
         }
         WorksReport.addRows(activity, rows, this::check, WorksReport.guestKey(sys));
         rows.add(Row.of(activity.getString(R.string.hosted_panel_show_logs_row), "", () -> showLogs(activity, sys)));
@@ -199,7 +199,7 @@ final class HostedGuestPanel implements HomeSystem {
                     ? R.string.ios16_graphics_value_metal : R.string.ios16_graphics_value_cpu), this::chooseGraphics));
         }
         if (sys.ios7()) {
-            rows.add(Row.of(activity.getString(R.string.hosted_guest_phone_frame_row), HostedPrefs.PHONE_FRAMES[HostedPrefs.phoneFrame(activity)], this::choosePhoneFrame));
+            rows.add(Row.of(activity.getString(R.string.hosted_guest_phone_frame_row), HostedPrefs.phoneFrameLabel(HostedPrefs.phoneFrame(activity)), this::choosePhoneFrame));
         }
         if (sys.duo()) {
             DuoRows.add(activity, rows, this::check);
@@ -560,7 +560,7 @@ final class HostedGuestPanel implements HomeSystem {
     /** The drawn iPhone 5s around iOS 7's running screen: its finish, or none. */
     private void choosePhoneFrame() {
         new AlertDialog.Builder(activity).setTitle(R.string.hosted_guest_phone_frame_row)
-                .setSingleChoiceItems(HostedPrefs.PHONE_FRAMES, HostedPrefs.phoneFrame(activity), (d, which) -> {
+                .setSingleChoiceItems(HostedPrefs.phoneFrames(), HostedPrefs.phoneFrame(activity), (d, which) -> {
                     HostedPrefs.setPhoneFrame(activity, which);
                     d.dismiss();
                     changed();

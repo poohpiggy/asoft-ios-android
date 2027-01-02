@@ -14,29 +14,46 @@ final class HostedMacRemove {
     private HostedMacRemove() {
     }
 
-    static final String MENU_ITEM = "Remove macOS from this phone…";
-    static final String TITLE = "Remove macOS from this phone?";
-    static final String YES = "Remove all";
-    static final String KEEP = "Keep";
+    static String menuItem() {
+        return Texts.get(R.string.hosted_mac_remove_menu_item);
+    }
+
+    static String title() {
+        return Texts.get(R.string.hosted_mac_remove_title);
+    }
+
+    static String yes() {
+        return Texts.get(R.string.hosted_mac_remove_confirm_button);
+    }
+
+    static String keep() {
+        return Texts.get(R.string.vision_vr_keep_button);
+    }
+
+    private static final int DOWNLOAD_GB = 14;
 
     /** The question: @size is what goes (null = not known), @dataBytes what the Mac's data takes (0 or less: none), @extra a paragraph after it (or ""). */
     static String text(String size, long dataBytes, String extra) {
-        String what = size == null ? "" : " (" + size + ")";
-        String t = dataBytes > 0
-                ? "Everything of macOS on this phone goes" + what + ": the image set, and the Mac itself with its account, files and "
-                        + "settings (" + HostedData.size(dataBytes) + " of data). This cannot be undone. Set up makes a new Mac from "
-                        + "Apple's servers (about 14 GB to download)."
-                : "Everything of macOS on this phone goes" + what + ": the image set and what a setup left. There is no Mac data on "
-                        + "it. Set up makes the set again from Apple's servers (about 14 GB to download).";
+        String t;
+        if (dataBytes > 0) {
+            t = size == null
+                    ? Texts.get(R.string.hosted_mac_remove_with_data_message, HostedData.size(dataBytes), DOWNLOAD_GB)
+                    : Texts.get(R.string.hosted_mac_remove_with_data_sized_message, size, HostedData.size(dataBytes), DOWNLOAD_GB);
+        } else {
+            t = size == null
+                    ? Texts.get(R.string.hosted_mac_remove_no_data_message, DOWNLOAD_GB)
+                    : Texts.get(R.string.hosted_mac_remove_no_data_sized_message, size, DOWNLOAD_GB);
+        }
         return extra == null || extra.isEmpty() ? t : t + "\n\n" + extra;
     }
 
     /** What the toast says when the job is done: @freed bytes (-1 = not known), @left entries that could not be deleted. */
     static String done(long freed, int left) {
         if (left > 0) {
-            return "Not everything could be removed: " + left + (left == 1 ? " file is" : " files are") + " still in macOS's folder.";
+            return Texts.plural(R.plurals.hosted_mac_remove_leftover_toast, left, left);
         }
-        return "macOS was removed from this phone" + (freed >= 0 ? " (" + HostedData.size(freed) + " freed)" : "") + ".";
+        return freed >= 0 ? Texts.get(R.string.hosted_mac_remove_done_freed_toast, HostedData.size(freed))
+                : Texts.get(R.string.hosted_mac_remove_done_toast);
     }
 
     /**

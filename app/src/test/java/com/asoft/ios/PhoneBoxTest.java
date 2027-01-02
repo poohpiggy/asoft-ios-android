@@ -107,8 +107,9 @@ public class PhoneBoxTest {
 
     @Test
     public void theChoicesAreTheThreeFinishesAndOff() {
-        assertEquals(4, HostedPrefs.PHONE_FRAMES.length);
-        assertEquals("Off", HostedPrefs.PHONE_FRAMES[HostedPrefs.PHONE_FRAME_OFF]);
-        assertEquals("Silver", HostedPrefs.PHONE_FRAMES[Phone5s.SILVER]);
+        String[] frames = HostedPrefs.phoneFrames();
+        assertEquals(4, frames.length);
+        assertEquals("Off", frames[HostedPrefs.PHONE_FRAME_OFF]);
+        assertEquals("Silver", frames[Phone5s.SILVER]);
     }
 }
